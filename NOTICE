@@ -1,0 +1,11 @@
+erdos-778-star-game
+
+The six files in Erdos778Proof/ (Defs, GameCore, CliqueSucc, CliqueAddThree, StarSucc, Density) are
+unchanged copies from https://github.com/YeiSimon/erdos-778-variants at commit
+c56d09764702bc6df502758a127a4e789a4b9083. Copyright 2026 The Formal Conjectures Authors and
+YEH LI WEI, Apache License 2.0.
+
+`density_of_count` in Erdos778Star/Density.lean is adapted from `density_lowerBound` in
+Erdos778Proof/Density.lean (same copyright and license).
+
+The other files in Erdos778Star/ are new and are released under the same license (see LICENSE).
