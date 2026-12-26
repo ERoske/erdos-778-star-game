@@ -53,7 +53,7 @@ Malekshahian and Spiro proved that if Alice wins `Star(n)` and `n ≥ 3`, then B
 
 ## How this was made
 
-I'm a data scientist (MSDS from SMU) with an interest in number theory and mathematics, and I've been working on this problem with AI (Anthropic's Claude). Claude wrote the proofs and the code. I've read the PDF on the third step and checked the 4-regular proof by hand, and Lean has accepted everything in the table. The cubic proofs are brand new, so I haven't checked those by hand yet, but I do have 2 separately written programs that agree on the computer part. As far as I know, no mathematician has read any of it yet, so if you find a mistake, please open an issue.
+I'm a data scientist (MSDS from SMU) with an interest in number theory and mathematics, and I've been working on this problem with AI (Anthropic's Claude). Claude wrote the proofs and the code. I've read the PDF on the third step and checked the 4-regular proof by hand, and Lean has accepted everything in the table. The cubic proofs are brand new, so I haven't checked those by hand yet, but I do have 2 separately written programs that agree on the computer part, and GitHub [reran both](https://github.com/ERoske/erdos-778-star-game/actions/workflows/cubic.yml) on its own machines. As far as I know, no mathematician has read any of it yet, so if you find a mistake, please open an issue.
 
 ## Check it yourself
 
