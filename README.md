@@ -1,26 +1,43 @@
-# Erdős #778, the star game: a third step
+# Erdős #778: the star game
 
-Alice and Bob take turns drawing lines between `n` dots, one line per turn, Alice in red and going first, Bob in blue, until every pair of dots is joined. Alice wins `Star(n)` if the most red lines at any one dot is strictly more than the most blue lines at any one dot. Otherwise Bob wins. Who wins is one of the questions in [Erdős Problem #778](https://www.erdosproblems.com/778), and it's still open.
+Alice and Bob take turns drawing lines on a graph, one line per turn, Alice in red and going first, Bob in blue, until every line is taken. Alice wins the star game if the most red lines at any one dot is strictly more than the most blue lines at any one dot. Otherwise Bob wins. On the complete graph with `n` dots that's `Star(n)`, and who wins it is one of the questions in [Erdős Problem #778](https://www.erdosproblems.com/778). It's still open.
 
-Malekshahian and Spiro proved that if Alice wins `Star(n)` and `n ≥ 3`, then Bob wins `Star(n+1)` and `Star(n+2)`. This repository adds a third step: **if Alice wins `Star(n)` and `n ≥ 4`, then Bob wins `Star(n+3)` too.**
+Cambie and Provoost [conjecture](https://arxiv.org/abs/2505.03497) that Bob wins on every regular graph (same number of lines at every dot) except `K_2` and `K_3`. Nothing here settles that, but there are 2 pieces of it in this repository.
 
-There are 2 kinds of proof in here, and you should trust them differently:
+## Bob wins on every 4-regular graph
 
-- **The Lean 4 files** check the third step for every `n` except those with `n ≡ 3 (mod 4)`, so 3 cases out of 4, and everything in the table below.
-- **[The PDF](Star-game-n-plus-3-step.pdf)** (6 pages) proves the step for every `n ≥ 4`, and also that Bob wins `Star(9)` to `Star(13)`. The `n ≡ 3 (mod 4)` case and the 5 sizes are ordinary proofs that rely on computer searches. They are not in Lean.
+I haven't seen this one anywhere else. If you have, please open an issue and tell me.
+
+**Proof.** Orient the edges so that every vertex has 2 going out and 2 coming in (an Euler tour of each component does it). Whenever Alice takes an edge, Bob takes the other edge going out of the same vertex. So every vertex ends up with at least 1 blue edge, and no red degree is above 3. The number of edges is even, so both colors get the same number and the average red degree is exactly 2.
+
+- If some vertex has 3 red edges, some other vertex has at most 1, which means at least 3 blue ones. Bob wins.
+- If no vertex has 3 red edges, every vertex has exactly 2 of each. That's a tie, and ties go to Bob. ∎
+
+The pairing trick is a standard one (see the introduction of [Győrffy's paper](https://arxiv.org/abs/2608.11007)). All that's added here is the averaging.
+
+**2-regular graphs** are just cycles, and Bob wins on all of them except a single triangle. Say Alice's first edge is `e`. Bob takes an edge `g` that shares no vertex with `e`, on the same cycle if it has 4 or more edges and on another cycle if it's a triangle. Alice can only take 1 of the 2 edges next to `g`, so Bob takes the other one. Now he has a vertex with 2 blue edges, and nobody can do better than 2.
+
+[`check_regular.py`](check_regular.py) tests both on small graphs.
+
+## On the complete graph: a third step
+
+Malekshahian and Spiro proved that if Alice wins `Star(n)` and `n ≥ 3`, then Bob wins `Star(n+1)` and `Star(n+2)`. The third step: **if Alice wins `Star(n)` and `n ≥ 4`, Bob wins `Star(n+3)` too**, so he wins at least 3 of any 4 sizes in a row (from 4 on).
+
+**Other people posted this before I did.** Fahd AfwAllah [posted](https://github.com/srfahd/erdos-778) the step for `n ≢ 3 (mod 4)`, the 3/4 density and the sizes up to 13 on December 22, 2026 (and now claims every size up to 20). Alejandro Perez-Valseca [posted](https://github.com/alejandroperezvalseca/erdos-778) a Lean proof of the step for every `n ≥ 4` on December 23. If you want the complete version in Lean, use that one. What's here was done separately and gets the same answers.
+
+- **[The PDF](Star-game-n-plus-3-step.pdf)** (6 pages) proves the step for every `n ≥ 4`, and also that Bob wins `Star(9)` to `Star(13)`. The `n ≡ 3 (mod 4)` case and the 5 sizes rely on computer searches, and they are not in Lean.
+- **The Lean 4 files** check everything in this table:
 
 | Checked in Lean | What it says |
 | --- | --- |
 | `star_add_three` | If Alice wins `Star(n)`, `n ≥ 4` and `n ≢ 3 (mod 4)`, then Bob wins `Star(n+3)`. |
 | `star_three_of_four` | For every `k ≥ 1`, Bob wins at least 3 of the 4 games `Star(4k)`, `Star(4k+1)`, `Star(4k+2)`, `Star(4k+3)`. |
-| `star_density_three_quarters` | The set of `n` for which Bob wins `Star(n)` has lower density at least 3/4. The published bound is 2/3. |
-| `star_mirror_bound` | For `n ≥ 2`, Alice can't force her largest star to beat Bob's by 2 or more. |
-
-None of this solves the problem. Nobody knows a size `n ≥ 4` that Alice wins, and nobody has proved that there isn't one.
+| `star_density_three_quarters` | The set of `n` for which Bob wins `Star(n)` has lower density at least 3/4. |
+| `star_mirror_bound` | For `n ≥ 2`, Alice can't force her largest star to beat Bob's by 2 or more. (Cambie and Provoost's Proposition 1 already says this for every graph.) |
 
 ## How this was made
 
-An AI (Anthropic's Claude) found the proofs and wrote the new Lean files, mostly unattended. I'm a data scientist (with an MS in Data Science), I contributed the laptop, and as far as I know no mathematician has read any of it. Lean says there's no gap in the part it checked. For the rest, all you've got is 2 more sessions of the same AI reading it line by line, plus searches repeated with separately written programs, which is good but isn't Lean. None of it can say whether the result is new, so if you've seen it somewhere before, please open an issue and tell me.
+I'm a data scientist (MSDS from SMU) with an interest in number theory and mathematics, and I've been working on this problem with AI (Anthropic's Claude). Claude wrote the proofs and the code. I've read the PDF and checked the 4-regular proof by hand, and Lean has accepted everything in the table. As far as I know, no mathematician has read any of it yet, so if you find a mistake, please open an issue.
 
 ## Check it yourself
 
@@ -40,13 +57,14 @@ Lean can't tell you whether the statements say what you think they say. For that
 
 | Path | What it is |
 | --- | --- |
-| [`Star-game-n-plus-3-step.pdf`](Star-game-n-plus-3-step.pdf) | The proof in ordinary mathematical prose, 6 pages. The Lean proof follows Section 2. Section 3 is the case `n ≡ 3 (mod 4)`, and Section 5 is the sizes 9 to 13 |
-| `Erdos778Star/` | The new Lean files, about 1,500 lines. The game argument is in `Steal.lean`, Bob's pairing in `Pairs.lean`, the degree counts in `Degree.lean` and `NotWin.lean`, the opening moves in `Opening.lean`, the final theorems in `StarAddThree.lean`, `Density.lean`, `ThreeOfFour.lean` and `Mirror.lean` |
+| [`Star-game-n-plus-3-step.pdf`](Star-game-n-plus-3-step.pdf) | The third step in ordinary mathematical prose. The Lean proof follows Section 2. Section 3 is the case `n ≡ 3 (mod 4)`, and Section 5 is the sizes 9 to 13 |
+| [`check_regular.py`](check_regular.py) | A small test of the 2-regular and 4-regular results (Python with `networkx`, runs in seconds) |
+| `Erdos778Star/` | Our Lean files, about 1,500 lines. The game argument is in `Steal.lean`, Bob's pairing in `Pairs.lean`, the degree counts in `Degree.lean` and `NotWin.lean`, the opening moves in `Opening.lean`, the final theorems in `StarAddThree.lean`, `Density.lean`, `ThreeOfFour.lean` and `Mirror.lean` |
 | `Erdos778Proof/` | 6 files copied unchanged from [YeiSimon/erdos-778-variants](https://github.com/YeiSimon/erdos-778-variants): the definitions and the `n+1` and `n+2` steps |
 
 ## Credits
 
 - The problem is Erdős's. The `n+1` and `n+2` steps and the 2/3 bound are from A. Malekshahian and S. Spiro, [On a clique-building game of Erdős](https://arxiv.org/abs/2410.18304).
-- S. Cambie and M. Provoost, [On edge-colouring-games by Erdős, and Bensmail and Mc Inerney](https://arxiv.org/abs/2505.03497), settled the sizes up to 8 and conjecture that Bob wins the star game on every regular graph except `K_2` and `K_3`.
+- The conjecture on regular graphs and the sizes up to 8 are from S. Cambie and M. Provoost, [On edge-colouring-games by Erdős, and Bensmail and Mc Inerney](https://arxiv.org/abs/2505.03497).
 - The Lean definitions come from [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures), and the 6 files in `Erdos778Proof/` are by YEH LI WEI. See [`NOTICE`](NOTICE).
 - License: Apache 2.0.
