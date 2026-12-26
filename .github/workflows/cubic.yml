@@ -1,0 +1,87 @@
+name: Cubic graphs check
+
+on:
+  push:
+    paths:
+      - "cubic/**"
+      - ".github/workflows/cubic.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  first-program:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile
+        run: |
+          g++ -O2 -std=c++17 -pthread cubic/cubic_star.cpp -o cubic_star
+          g++ -O2 -std=c++17 -pthread cubic/cubic_cuts.cpp -o cubic_cuts
+      - name: Both solvers against plain full searches on random positions
+        run: |
+          pids=""
+          for seed in 1 2 3 4; do ./cubic_star test $seed 120 & pids="$pids $!"; done
+          for p in $pids; do wait $p; done
+      - name: Build the lists from scratch and compare them with the published ones
+        run: |
+          ./cubic_star lists 36 4 lists.txt
+          diff --strip-trailing-cr lists.txt cubic/fail-lists.txt && echo "exactly the published lists"
+      - name: The same lists without any reduction, up to 18 dots
+        run: ./cubic_star direct 18 4 lists.txt
+      - name: Solve every opening on the lists, then replay Bob's strategy (Theorem 1)
+        run: |
+          for n in 4 6 8 10 12 14 16 18 20 22 24 26 28 30; do ./cubic_star star lists.txt $n 4 22; done
+      - name: The claw game on the graphs that are not 3-connected, up to 20 dots (Theorem 2)
+        run: ./cubic_cuts claw 20 4
+      - name: The star game on the graphs that are not 3-connected, up to 18 dots
+        run: ./cubic_cuts star 18 4 20
+      - name: The claw game with Breaker moving first, up to 16 dots (Corollary 5)
+        run: |
+          ./cubic_cuts second 16 4 | tee second.txt
+          grep -q "n = 12:.* on 0 of them" second.txt
+          grep -q "n = 14:.* on 5 of them" second.txt
+      - name: All connected cubic graphs with at most 12 dots by plain search
+        run: |
+          python3 -m venv plain
+          plain/bin/pip install --quiet numpy numba
+          plain/bin/python cubic/cubic_plain.py 12
+
+  second-program:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile
+        run: |
+          for p in sind5 pnstar claw_first; do g++ -O2 -std=c++17 -mpopcnt -I cubic/second-program/linux cubic/second-program/$p.cpp -o $p; done
+          g++ -O2 -std=c++17 -pthread cubic/cubic_star.cpp -o cubic_star
+          g++ -O2 -std=c++17 -pthread cubic/cubic_cuts.cpp -o cubic_cuts
+      - name: The claw game on all 45,982 connected cubic graphs with at most 18 dots (Theorem 2 and Corollary 5)
+        run: |
+          ./cubic_cuts all 18 4 graphs.txt
+          ./claw_first graphs.txt
+      - name: Its own lists, compared with the published ones
+        run: |
+          ./sind5 40 10000 lists-b.txt
+          ./cubic_star same lists-b.txt cubic/fail-lists.txt
+      - name: Solve every opening with 14 to 30 dots (Theorem 1)
+        run: bash cubic/second-program/openings.sh lists-b.txt 4
+
+  second-program-small-cuts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile
+        run: |
+          g++ -O2 -std=c++17 -mpopcnt -I cubic/second-program/linux cubic/second-program/star_first.cpp -o star_first
+          g++ -O2 -std=c++17 -pthread cubic/cubic_cuts.cpp -o cubic_cuts
+      - name: The star game on the graphs that are not 3-connected, up to 18 dots
+        run: |
+          ./cubic_cuts all 18 4 graphs.txt
+          pids=""
+          for part in 0 1 2 3; do ./star_first graphs.txt $part 4 & pids="$pids $!"; done
+          for p in $pids; do wait $p; done

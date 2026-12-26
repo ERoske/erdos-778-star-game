@@ -8,4 +8,5 @@ YEH LI WEI, Apache License 2.0.
 `density_of_count` in Erdos778Star/Density.lean is adapted from `density_lowerBound` in
 Erdos778Proof/Density.lean (same copyright and license).
 
-The other files in Erdos778Star/ are new and are released under the same license (see LICENSE).
+The other files in Erdos778Star/, everything in cubic/, and check_regular.py are new and are released
+under the same license (see LICENSE).

@@ -1,0 +1,250 @@
+Log of the full run on a laptop with 16 cores (Windows 11, Microsoft C++ 2019), December 26, 2026.
+The theorems and lemmas are those of Star-game-cubic-graphs.pdf. (It says vertex and edge, the programs say dot and line.)
+
+==================================================
+cubic_star lists 36 6 fail-lists.txt     (Table 1)
+==================================================
+n =  4:         1 candidates, Fail(n) has     1 pairs, 0 s
+n =  6:         7 candidates, Fail(n) has     3 pairs, 0 s
+n =  8:        34 candidates, Fail(n) has    11 pairs, 0 s
+n = 10:       235 candidates, Fail(n) has    64 pairs, 0 s
+n = 12:      1863 candidates, Fail(n) has   477 pairs, 0 s
+n = 14:     18752 candidates, Fail(n) has  2772 pairs, 0 s
+n = 16:    192617 candidates, Fail(n) has  2605 pairs, 3 s
+n = 18:   1135242 candidates, Fail(n) has  3552 pairs, 24 s
+n = 20:    718821 candidates, Fail(n) has  2432 pairs, 46 s
+n = 22:   1328062 candidates, Fail(n) has  1103 pairs, 104 s
+n = 24:    200933 candidates, Fail(n) has   552 pairs, 121 s
+n = 26:     66280 candidates, Fail(n) has   181 pairs, 140 s
+n = 28:      9718 candidates, Fail(n) has    28 pairs, 144 s
+n = 30:      1202 candidates, Fail(n) has     3 pairs, 145 s
+n = 32:       152 candidates, Fail(n) has     0 pairs, 145 s
+n = 34:         6 candidates, Fail(n) has     0 pairs, 145 s
+n = 36:         0 candidates, Fail(n) has     0 pairs, 145 s
+
+============================================================================
+cubic_star direct 18 6 fail-lists.txt    (the same lists without reductions)
+============================================================================
+n =  4:      1 graphs, the first player can force a claw on      0 of them;     1 failing pairs, exactly the list, 0 s
+n =  6:      2 graphs, the first player can force a claw on      0 of them;     3 failing pairs, exactly the list, 0 s
+n =  8:      4 graphs, the first player can force a claw on      0 of them;    11 failing pairs, exactly the list, 0 s
+n = 10:     14 graphs, the first player can force a claw on     14 of them;    64 failing pairs, exactly the list, 0 s
+n = 12:     57 graphs, the first player can force a claw on     57 of them;   477 failing pairs, exactly the list, 0 s
+n = 14:    341 graphs, the first player can force a claw on    341 of them;  2772 failing pairs, exactly the list, 1 s
+n = 16:   2828 graphs, the first player can force a claw on   2828 of them;  2605 failing pairs, exactly the list, 15 s
+n = 18:  30468 graphs, the first player can force a claw on  30468 of them;  3552 failing pairs, exactly the list, 26 s
+
+===========================================================================
+cubic_star star fail-lists.txt N 6 22, for N = 4, 6, ..., 30    (Theorem 1)
+===========================================================================
+n = 4: 1 pairs, Bob wins 1, Alice wins 0, replays that failed 0, 1 steps (largest 1), 1 positions replayed, 0 s
+n = 6: 3 pairs, Bob wins 3, Alice wins 0, replays that failed 0, 3 steps (largest 1), 3 positions replayed, 0 s
+n = 8: 11 pairs, Bob wins 11, Alice wins 0, replays that failed 0, 11 steps (largest 1), 11 positions replayed, 0 s
+n = 10: 64 pairs, Bob wins 64, Alice wins 0, replays that failed 0, 3122 steps (largest 288), 523 positions replayed, 0 s
+n = 12: 477 pairs, Bob wins 477, Alice wins 0, replays that failed 0, 68908 steps (largest 2800), 5650 positions replayed, 0 s
+n = 14: 2772 pairs, Bob wins 2772, Alice wins 0, replays that failed 0, 3477546 steps (largest 33281), 26305 positions replayed, 3 s
+n = 16: 2605 pairs, Bob wins 2605, Alice wins 0, replays that failed 0, 3904253 steps (largest 37322), 31324 positions replayed, 4 s
+n = 18: 3552 pairs, Bob wins 3552, Alice wins 0, replays that failed 0, 58368251 steps (largest 436133), 56482 positions replayed, 35 s
+n = 20: 2432 pairs, Bob wins 2432, Alice wins 0, replays that failed 0, 38326686 steps (largest 222730), 39501 positions replayed, 32 s
+n = 22: 1103 pairs, Bob wins 1103, Alice wins 0, replays that failed 0, 100144860 steps (largest 3054111), 22694 positions replayed, 88 s
+n = 24: 552 pairs, Bob wins 552, Alice wins 0, replays that failed 0, 64140135 steps (largest 1816159), 11284 positions replayed, 80 s
+n = 26: 181 pairs, Bob wins 181, Alice wins 0, replays that failed 0, 87810227 steps (largest 7839261), 3803 positions replayed, 120 s
+n = 28: 28 pairs, Bob wins 28, Alice wins 0, replays that failed 0, 31934778 steps (largest 1913761), 636 positions replayed, 46 s
+n = 30: 3 pairs, Bob wins 3, Alice wins 0, replays that failed 0, 10131254 steps (largest 4195807), 85 positions replayed, 36 s
+
+==================================================================================
+cubic_star test SEED 60, for SEED = 101, ..., 106    (against plain full searches)
+==================================================================================
+attack: 250082 positions, Maker wins 142127, differences 0
+star game: 244778 positions, Alice wins 3701, differences 0 (102772 strategies replayed)
+attack: 250399 positions, Maker wins 142347, differences 0
+star game: 245147 positions, Alice wins 3756, differences 0 (102804 strategies replayed)
+attack: 250707 positions, Maker wins 142450, differences 0
+star game: 245533 positions, Alice wins 3816, differences 0 (102938 strategies replayed)
+attack: 249985 positions, Maker wins 142133, differences 0
+star game: 244740 positions, Alice wins 3707, differences 0 (102763 strategies replayed)
+attack: 250799 positions, Maker wins 142711, differences 0
+star game: 245487 positions, Alice wins 3664, differences 0 (103365 strategies replayed)
+attack: 249750 positions, Maker wins 142383, differences 0
+star game: 244443 positions, Alice wins 3658, differences 0 (102381 strategies replayed)
+
+====================================================================
+cubic_cuts claw 20 6    (Theorem 2, graphs that are not 3-connected)
+====================================================================
+n =  4:      0 graphs with a cut line,      0 others with a cut of two lines; the first player can force a claw on      0; 0 ring of diamonds; exceptions to the theorem: 0, 0 s
+n =  6:      0 graphs with a cut line,      0 others with a cut of two lines; the first player can force a claw on      0; 0 ring of diamonds; exceptions to the theorem: 0, 0 s
+n =  8:      0 graphs with a cut line,      1 others with a cut of two lines; the first player can force a claw on      0; 1 ring of diamonds; exceptions to the theorem: 0, 0 s
+n = 10:      1 graphs with a cut line,      4 others with a cut of two lines; the first player can force a claw on      5; 0 ring of diamonds; exceptions to the theorem: 0, 0 s
+n = 12:      4 graphs with a cut line,     24 others with a cut of two lines; the first player can force a claw on     27; 1 ring of diamonds; exceptions to the theorem: 0, 0 s
+n = 14:     29 graphs with a cut line,    139 others with a cut of two lines; the first player can force a claw on    168; 0 ring of diamonds; exceptions to the theorem: 0, 0 s
+n = 16:    186 graphs with a cut line,   1046 others with a cut of two lines; the first player can force a claw on   1231; 1 ring of diamonds; exceptions to the theorem: 0, 3 s
+n = 18:   1435 graphs with a cut line,   9398 others with a cut of two lines; the first player can force a claw on  10833; 0 ring of diamonds; exceptions to the theorem: 0, 4 s
+n = 20:  12671 graphs with a cut line, 101668 others with a cut of two lines; the first player can force a claw on 114338; 1 ring of diamonds; exceptions to the theorem: 0, 19 s
+
+=============================================================================
+cubic_cuts star 18 6 20    (the star game on graphs that are not 3-connected)
+=============================================================================
+n =  4:      0 graphs with a cut of one or two lines,       0 first lines; Bob's attack fails after       0 of them, star games: Bob wins 0, Alice wins 0, replays that failed 0, 0 steps, 0 positions replayed, 0 s
+n =  6:      0 graphs with a cut of one or two lines,       0 first lines; Bob's attack fails after       0 of them, star games: Bob wins 0, Alice wins 0, replays that failed 0, 0 steps, 0 positions replayed, 0 s
+n =  8:      1 graphs with a cut of one or two lines,       3 first lines; Bob's attack fails after       3 of them, star games: Bob wins 3, Alice wins 0, replays that failed 0, 3 steps, 3 positions replayed, 0 s
+n = 10:      5 graphs with a cut of one or two lines,      27 first lines; Bob's attack fails after      27 of them, star games: Bob wins 27, Alice wins 0, replays that failed 0, 3196 steps, 167 positions replayed, 0 s
+n = 12:     28 graphs with a cut of one or two lines,     224 first lines; Bob's attack fails after     224 of them, star games: Bob wins 224, Alice wins 0, replays that failed 0, 10590 steps, 1222 positions replayed, 0 s
+n = 14:    168 graphs with a cut of one or two lines,    1979 first lines; Bob's attack fails after    1856 of them, star games: Bob wins 1856, Alice wins 0, replays that failed 0, 1808776 steps, 16071 positions replayed, 2 s
+n = 16:   1232 graphs with a cut of one or two lines,   19739 first lines; Bob's attack fails after    8228 of them, star games: Bob wins 8228, Alice wins 0, replays that failed 0, 7536671 steps, 90217 positions replayed, 13 s
+n = 18:  10833 graphs with a cut of one or two lines,  223445 first lines; Bob's attack fails after   36527 of them, star games: Bob wins 36527, Alice wins 0, replays that failed 0, 441520462 steps, 456068 positions replayed, 371 s
+
+=======================================
+cubic_cuts second 16 6    (Corollary 5)
+=======================================
+n =  4:      1 connected cubic graphs, Maker wins as the second player on 0 of them
+n =  6:      2 connected cubic graphs, Maker wins as the second player on 0 of them
+n =  8:      5 connected cubic graphs, Maker wins as the second player on 0 of them
+n = 10:     19 connected cubic graphs, Maker wins as the second player on 0 of them
+n = 12:     85 connected cubic graphs, Maker wins as the second player on 0 of them
+n = 14:    509 connected cubic graphs, Maker wins as the second player on 5 of them
+   1 2 3 0 4 5 0 4 6 0 7 8 1 2 9 1 7 10 2 8 11 3 5 12 3 6 12 4 10 11 5 9 13 6 9 13 7 8 13 10 11 12
+   1 2 3 0 4 5 0 4 6 0 7 8 1 2 9 1 7 10 2 8 11 3 5 12 3 6 13 4 10 11 5 9 13 6 9 12 7 11 13 8 10 12
+   1 2 3 0 4 5 0 6 7 0 8 9 1 6 8 1 10 11 2 4 12 2 9 10 3 4 13 3 7 11 5 7 12 5 9 13 6 10 13 8 11 12
+   1 2 3 0 4 5 0 6 7 0 8 9 1 6 10 1 8 11 2 4 12 2 9 11 3 5 12 3 7 10 4 9 13 5 7 13 6 8 13 10 11 12
+   1 2 3 0 4 5 0 6 7 0 8 9 1 6 10 1 8 11 2 4 12 2 9 11 3 5 12 3 7 13 4 11 13 5 7 10 6 8 13 9 10 12
+n = 16:   4060 connected cubic graphs, Maker wins as the second player on 1682 of them
+
+==================================================================================================================
+shrink.py    (the case analysis of Section 6; all graphs with 16 and 18 dots, two random samples of 6,000 with 20)
+==================================================================================================================
+n = 16 rings 1 others 1231
+      921  2 contract triangle
+      210  3 remove a diamond
+       27  4 side of a bridge
+       24  5a cut out six dots
+       22  5b K33+5b good end
+       10  5b good end
+        6  5a good dot
+        5  5b K33 with a rung+5b good end
+        4  4 SMALL SIDES
+        1  3 remove a diamond (another one)
+        1  5b K23+5b K33
+n = 18 rings 0 others 10833
+     8352  2 contract triangle
+     1785  3 remove a diamond
+      201  4 side of a bridge
+      167  5a cut out six dots
+      153  5b K33+5b good end
+       94  5b good end
+       30  5a good dot
+       26  5b K33 with a rung+5b good end
+       10  4 SMALL SIDES
+        5  5b K23+5b K33+5b good end
+        4  5b K23+5b good end
+        2  2 ring: remove a diamond
+        1  5b K33+5b K33 with a rung+5b good end
+        1  5b K23+5b K33 with a rung+5b good end
+        1  5b K33
+        1  5b K23+5b K33
+n = 20 rings 0 others 6000
+     4684  2 contract triangle
+      963  3 remove a diamond
+      104  4 side of a bridge
+       89  5a cut out six dots
+       72  5b K33+5b good end
+       59  5b good end
+       14  5a good dot
+       12  5b K33 with a rung+5b good end
+        2  5b K23+5b K33+5b good end
+        1  5b K23+5b good end
+n = 20 rings 0 others 6000
+     4723  2 contract triangle
+      972  3 remove a diamond
+       86  5b K33+5b good end
+       80  5a cut out six dots
+       73  4 side of a bridge
+       48  5b good end
+        8  5a good dot
+        5  5b K33 with a rung+5b good end
+        3  5b K23+5b good end
+        1  5b K33+5b K33 with a rung+5b good end
+        1  5b K23+5b K33+5b good end
+
+==========================================
+second program: sind5 40 10000 lists-b.txt
+==========================================
+n=4: 1 failing pairs
+n=6: 6 candidates, 2 different pairs tested, 3 fail, 0 s
+n=8: 32 candidates, 11 different pairs tested, 11 fail, 0 s
+n=10: 231 candidates, 64 different pairs tested, 64 fail, 0 s
+n=12: 1850 candidates, 482 different pairs tested, 477 fail, 0 s
+n=14: 18673 candidates, 4665 different pairs tested, 2772 fail, 1 s
+n=16: 191995 candidates, 39633 different pairs tested, 2605 fail, 12 s
+n=18: 1131001 candidates, 198121 different pairs tested, 3552 fail, 56 s
+n=20: 713726 candidates, 278591 different pairs tested, 2432 fail, 120 s
+n=22: 1321276 candidates, 577595 different pairs tested, 1103 fail, 228 s
+n=24: 196069 candidates, 117548 different pairs tested, 552 fail, 292 s
+n=26: 64080 candidates, 30611 different pairs tested, 181 fail, 341 s
+n=28: 8614 candidates, 6776 different pairs tested, 28 fail, 370 s
+n=30: 840 candidates, 808 different pairs tested, 3 fail, 380 s
+n=32: 96 candidates, 57 different pairs tested, 0 fail, 382 s
+n=34: 0 candidates, 0 different pairs tested, 0 fail, 382 s
+n=36: 0 candidates, 0 different pairs tested, 0 fail, 382 s
+n=38: 0 candidates, 0 different pairs tested, 0 fail, 382 s
+n=40: 0 candidates, 0 different pairs tested, 0 fail, 382 s
+
+========================================================
+second program: openings.sh lists-b.txt 7    (Theorem 1)
+========================================================
+n = 14: 2772 openings, solved 2772: Bob wins 2772, Alice wins 0, not decided 0
+n = 16: 2605 openings, solved 2605: Bob wins 2605, Alice wins 0, not decided 0
+n = 18: 3552 openings, solved 3552: Bob wins 3552, Alice wins 0, not decided 0
+n = 20: 2432 openings, solved 2432: Bob wins 2432, Alice wins 0, not decided 0
+n = 22: 1103 openings, solved 1103: Bob wins 1103, Alice wins 0, not decided 0
+n = 24: 552 openings, solved 552: Bob wins 552, Alice wins 0, not decided 0
+n = 26: 181 openings, solved 181: Bob wins 181, Alice wins 0, not decided 0
+n = 28: 28 openings, solved 28: Bob wins 28, Alice wins 0, not decided 0
+n = 30: 3 openings, solved 3: Bob wins 3, Alice wins 0, not decided 0
+
+====================================================================
+second program: claw_first graphs.txt    (Theorem 2 and Corollary 5)
+====================================================================
+n =  4:      1 graphs, Maker wins on      0; 0 ring of diamonds; exceptions to the theorem: 0; Maker wins as the second player on 0
+n =  6:      2 graphs, Maker wins on      0; 0 ring of diamonds; exceptions to the theorem: 0; Maker wins as the second player on 0
+n =  8:      5 graphs, Maker wins on      0; 1 ring of diamonds; exceptions to the theorem: 0; Maker wins as the second player on 0
+n = 10:     19 graphs, Maker wins on     19; 0 ring of diamonds; exceptions to the theorem: 0; Maker wins as the second player on 0
+n = 12:     85 graphs, Maker wins on     84; 1 ring of diamonds; exceptions to the theorem: 0; Maker wins as the second player on 0
+n = 14:    509 graphs, Maker wins on    509; 0 ring of diamonds; exceptions to the theorem: 0; Maker wins as the second player on 5
+n = 16:   4060 graphs, Maker wins on   4059; 1 ring of diamonds; exceptions to the theorem: 0; Maker wins as the second player on 1682
+n = 18:  41301 graphs, Maker wins on  41301; 0 ring of diamonds; exceptions to the theorem: 0
+
+===================================================================================================================================
+second program: star_first graphs.txt PART PARTS    (graphs that are not 3-connected; up to 16 dots in 6 parts, 18 dots in 8 parts)
+===================================================================================================================================
+n = 10 : 1 graphs with a cut, 15 first lines, Bob forces a claw after 0 ; of the others Bob wins 15 , Alice wins 0 , not decided 0 ( 20 steps)
+n = 12 : 5 graphs with a cut, 90 first lines, Bob forces a claw after 0 ; of the others Bob wins 90 , Alice wins 0 , not decided 0 ( 4354 steps)
+n = 14 : 28 graphs with a cut, 588 first lines, Bob forces a claw after 44 ; of the others Bob wins 544 , Alice wins 0 , not decided 0 ( 368800 steps)
+n = 16 : 206 graphs with a cut, 4944 first lines, Bob forces a claw after 2957 ; of the others Bob wins 1987 , Alice wins 0 , not decided 0 ( 2207942 steps)
+n = 8 : 1 graphs with a cut, 12 first lines, Bob forces a claw after 0 ; of the others Bob wins 12 , Alice wins 0 , not decided 0 ( 12 steps)
+n = 10 : 1 graphs with a cut, 15 first lines, Bob forces a claw after 0 ; of the others Bob wins 15 , Alice wins 0 , not decided 0 ( 489 steps)
+n = 12 : 5 graphs with a cut, 90 first lines, Bob forces a claw after 0 ; of the others Bob wins 90 , Alice wins 0 , not decided 0 ( 7042 steps)
+n = 14 : 28 graphs with a cut, 588 first lines, Bob forces a claw after 28 ; of the others Bob wins 560 , Alice wins 0 , not decided 0 ( 684346 steps)
+n = 16 : 205 graphs with a cut, 4920 first lines, Bob forces a claw after 2973 ; of the others Bob wins 1947 , Alice wins 0 , not decided 0 ( 2312425 steps)
+n = 10 : 1 graphs with a cut, 15 first lines, Bob forces a claw after 0 ; of the others Bob wins 15 , Alice wins 0 , not decided 0 ( 4683 steps)
+n = 12 : 5 graphs with a cut, 90 first lines, Bob forces a claw after 0 ; of the others Bob wins 90 , Alice wins 0 , not decided 0 ( 6735 steps)
+n = 14 : 28 graphs with a cut, 588 first lines, Bob forces a claw after 37 ; of the others Bob wins 551 , Alice wins 0 , not decided 0 ( 399167 steps)
+n = 16 : 205 graphs with a cut, 4920 first lines, Bob forces a claw after 2952 ; of the others Bob wins 1968 , Alice wins 0 , not decided 0 ( 2319897 steps)
+n = 12 : 5 graphs with a cut, 90 first lines, Bob forces a claw after 0 ; of the others Bob wins 90 , Alice wins 0 , not decided 0 ( 6413 steps)
+n = 14 : 28 graphs with a cut, 588 first lines, Bob forces a claw after 48 ; of the others Bob wins 540 , Alice wins 0 , not decided 0 ( 639221 steps)
+n = 16 : 205 graphs with a cut, 4920 first lines, Bob forces a claw after 2968 ; of the others Bob wins 1952 , Alice wins 0 , not decided 0 ( 2100807 steps)
+n = 10 : 1 graphs with a cut, 15 first lines, Bob forces a claw after 0 ; of the others Bob wins 15 , Alice wins 0 , not decided 0 ( 448 steps)
+n = 12 : 4 graphs with a cut, 72 first lines, Bob forces a claw after 0 ; of the others Bob wins 72 , Alice wins 0 , not decided 0 ( 3952 steps)
+n = 14 : 28 graphs with a cut, 588 first lines, Bob forces a claw after 28 ; of the others Bob wins 560 , Alice wins 0 , not decided 0 ( 450600 steps)
+n = 16 : 205 graphs with a cut, 4920 first lines, Bob forces a claw after 2936 ; of the others Bob wins 1984 , Alice wins 0 , not decided 0 ( 2353979 steps)
+n = 10 : 1 graphs with a cut, 15 first lines, Bob forces a claw after 0 ; of the others Bob wins 15 , Alice wins 0 , not decided 0 ( 417 steps)
+n = 12 : 4 graphs with a cut, 72 first lines, Bob forces a claw after 0 ; of the others Bob wins 72 , Alice wins 0 , not decided 0 ( 2582 steps)
+n = 14 : 28 graphs with a cut, 588 first lines, Bob forces a claw after 38 ; of the others Bob wins 550 , Alice wins 0 , not decided 0 ( 391448 steps)
+n = 16 : 206 graphs with a cut, 4944 first lines, Bob forces a claw after 2949 ; of the others Bob wins 1995 , Alice wins 0 , not decided 0 ( 1971800 steps)
+n = 18 : 1354 graphs with a cut, 36558 first lines, Bob forces a claw after 30989 ; of the others Bob wins 5569 , Alice wins 0 , not decided 0 ( 71559843 steps)
+n = 18 : 1354 graphs with a cut, 36558 first lines, Bob forces a claw after 30815 ; of the others Bob wins 5743 , Alice wins 0 , not decided 0 ( 73115752 steps)
+n = 18 : 1354 graphs with a cut, 36558 first lines, Bob forces a claw after 30810 ; of the others Bob wins 5748 , Alice wins 0 , not decided 0 ( 73044089 steps)
+n = 18 : 1354 graphs with a cut, 36558 first lines, Bob forces a claw after 30641 ; of the others Bob wins 5917 , Alice wins 0 , not decided 0 ( 80266090 steps)
+n = 18 : 1355 graphs with a cut, 36585 first lines, Bob forces a claw after 30780 ; of the others Bob wins 5805 , Alice wins 0 , not decided 0 ( 76909455 steps)
+n = 18 : 1354 graphs with a cut, 36558 first lines, Bob forces a claw after 30705 ; of the others Bob wins 5853 , Alice wins 0 , not decided 0 ( 68054818 steps)
+n = 18 : 1354 graphs with a cut, 36558 first lines, Bob forces a claw after 30786 ; of the others Bob wins 5772 , Alice wins 0 , not decided 0 ( 73634975 steps)
+n = 18 : 1354 graphs with a cut, 36558 first lines, Bob forces a claw after 30906 ; of the others Bob wins 5652 , Alice wins 0 , not decided 0 ( 70338247 steps)
