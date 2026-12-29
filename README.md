@@ -2,7 +2,7 @@
 
 Alice and Bob take turns drawing lines on a graph, one line per turn, Alice in red and going first, Bob in blue, until every line is taken. Alice wins the star game if the most red lines at any one dot is strictly more than the most blue lines at any one dot. Otherwise Bob wins. On the complete graph with `n` dots that's `Star(n)`, and who wins it is one of the questions in [Erdős Problem #778](https://www.erdosproblems.com/778). It's still open.
 
-Cambie and Provoost [conjecture](https://arxiv.org/abs/2505.03497) that Bob wins on every regular graph (same number of lines at every dot) except `K_2` and `K_3`. Nothing here settles that, but there are 3 pieces of it in this repository (the graphs with 2 lines at every dot, the ones with 4, and nearly all the big ones with 3).
+Cambie and Provoost [conjecture](https://arxiv.org/abs/2505.03497) that Bob wins on every regular graph (same number of lines at every dot) except `K_2` and `K_3`. Nothing here settles that, but there are 3 pieces of it in this repository (all the graphs with 2, 3 or 4 lines at every dot).
 
 ## Bob wins on every 4-regular graph
 
@@ -19,19 +19,23 @@ The pairing trick is a standard one (see the introduction of [Győrffy's paper](
 
 [`check_regular.py`](check_regular.py) tests both on small graphs.
 
-## Bob wins on every 3-connected cubic graph
+## Bob wins on every cubic graph
 
-This one is new as of December 26, 2026, and I haven't seen it anywhere else either. Cubic means 3 lines at every dot (so there's never an odd number of dots), and 3-connected means the graph stays in one piece no matter which 2 lines you cut, which is true of nearly every big cubic graph.
+This one is new as of December 29, 2026, and I haven't seen it anywhere else either. Cubic means 3 lines at every dot (so there's never an odd number of dots).
 
-The proof is in [its own PDF](Star-game-cubic-graphs.pdf) and, unlike the 4-regular one, it needs a computer. Once Bob has all 3 lines at some dot he can't lose, so he goes after one right away, and if there are 32 or more dots he always gets it, no matter where Alice starts. With 30 or fewer, there are 13,784 openings (a graph plus Alice's first line, not counting the same one drawn a different way) where she can stop that attack, so a program checked every single one of them against everything Alice can do from there. Bob wins all 13,784.
+The proof is in [its own PDF](Star-game-cubic-graphs.pdf) and, unlike the 4-regular one, it needs a computer. It has 2 halves, and which one you're in depends on whether the graph comes apart when you cut 1 or 2 lines.
 
-What's left for cubic graphs is the ones where cutting 1 or 2 lines breaks a piece off. Bob wins on all of those too, up to 18 dots, but I don't have a proof for the bigger ones.
+**It doesn't come apart** (which is true of nearly every big cubic graph). Once Bob has all 3 lines at some dot he can't lose, so he goes after one right away, and if there are 32 or more dots he always gets it, no matter where Alice starts. With 30 or fewer, there are 13,784 openings (a graph plus Alice's first line, not counting the same one drawn a different way) where she can stop that attack, so a program checked every single one of them against everything Alice can do from there. Bob wins all 13,784. This half has been up here since December 26.
+
+**It does come apart.** Cut it there and swap the piece that comes off for a tiny one that's no better for Bob, so if he can win with the tiny one, he can win with the real one. The simplest swap is a diamond (4 dots with 5 of the 6 possible lines between them), which you can always replace with a single line, and that's the one that made the rest work. When there's nothing left to swap you're down to 1,644 small boards (Bob wins them all) and 200+ really small ones (he wins the ones he needs), and a program solved those.
+
+I also had a program play all 2,856,753 openings on the 114,339 connected cubic graphs with 20 dots that do come apart, which doesn't use the second half at all (it's just a test), and Bob never lost.
 
 ## Who can get all 3 lines at a dot?
 
 Bob's attack is a game of its own (the claw game), and people were already studying it. Forget the red and blue stars for a minute. The first player wants all 3 lines at some dot, any dot, and the second player tries to stop it. [Győrffy's paper](https://arxiv.org/abs/2608.11007) asks which cubic graphs the second player can do that on, and conjectures that the Petersen graph isn't one of them.
 
-The same PDF has the complete answer (also new as of December 26, and it needs the computer, too). On a connected cubic graph, the second player can stop it if there are 8 dots or fewer, or if the graph is a ring of diamonds (a diamond is 4 dots with 5 of the 6 possible lines between them, and a ring of them is exactly what it sounds like), and on all the rest the first player wins. The Petersen graph has 10 dots and no diamonds, so Győrffy's conjecture is right.
+The same PDF has the complete answer (also new as of December 26, and it needs the computer, too). On a connected cubic graph, the second player can stop it if there are 8 dots or fewer, or if the graph is a ring of diamonds (the same diamonds as above, and a ring of them is exactly what it sounds like), and on all the rest the first player wins. The Petersen graph has 10 dots and no diamonds, so Győrffy's conjecture is right.
 
 You can also give the first move to the player who's trying to stop it, which is much harder on the attacker. A [2019 paper](https://arxiv.org/abs/1903.11411) by Dowden, Kang, Mikalački and Stojaković asks how big a share of the dots the attacker can still get on a cubic graph. They proved it's never more than 1/8 and had an example with 1/24. The smallest cubic graphs where the attacker gets anything at all have 14 dots (there are exactly 5 of those), so 1/14 is possible too (that's also new as of December 26, and it took the computer again). As far as I know, the biggest possible share is still open (it's somewhere from 1/14 to 1/8).
 
@@ -53,7 +57,7 @@ Malekshahian and Spiro proved that if Alice wins `Star(n)` and `n ≥ 3`, then B
 
 ## How this was made
 
-I'm a data scientist (MSDS from SMU) with an interest in number theory and mathematics, and I've been working on this problem with AI (Anthropic's Claude). Claude wrote the proofs and the code. I've read the PDF on the third step and checked the 4-regular proof by hand, and Lean has accepted everything in the table. The cubic proofs are brand new, so I haven't checked those by hand yet, but I do have 2 separately written programs that agree on the computer part, and GitHub [reran both](https://github.com/ERoske/erdos-778-star-game/actions/workflows/cubic.yml) on its own machines. As far as I know, no mathematician has read any of it yet, so if you find a mistake, please open an issue.
+I'm a data scientist (MSDS from SMU) with an interest in number theory and mathematics, and I've been working on this problem with AI (Anthropic's Claude). Claude wrote the proofs and the code. I've read the PDF on the third step and checked the 4-regular proof by hand, and Lean has accepted everything in the table. The cubic proofs are brand new, so I haven't checked those by hand yet, but I do have 2 separately written programs that agree on the computer part, and GitHub [reran both](https://github.com/ERoske/erdos-778-star-game/actions/workflows/cubic.yml) on its own machines (the second half of the first proof is still running there as I write this). As far as I know, no mathematician has read any of it yet, so if you find a mistake, please open an issue.
 
 ## Check it yourself
 
@@ -66,6 +70,17 @@ g++ -O2 -std=c++17 -pthread cubic/cubic_star.cpp -o cubic_star
 g++ -O2 -std=c++17 -pthread cubic/cubic_cuts.cpp -o cubic_cuts
 ./cubic_cuts claw 18 6                   # the claw game on the graphs you can split by cutting 1 or 2 lines
 ./cubic_cuts second 14 6                 # the claw game with the other player going first (5 graphs with 14 dots, none smaller)
+```
+
+The second half of the proof takes about 40 more minutes:
+
+```bash
+g++ -O2 -std=c++17 -pthread cubic/cubic_pieces.cpp -o cubic_pieces
+g++ -O2 -std=c++17 -pthread cubic/cubic_swap.cpp -o cubic_swap
+./cubic_pieces parts parts.txt 6         # the pieces Bob can't just attack (1,438, and 211 that matter)
+./cubic_swap parts.txt 6                 # the swaps
+./cubic_pieces cases lists.txt 6         # the 1,644 small boards
+./cubic_pieces small parts.txt 6         # the really small ones
 ```
 
 For the Lean part you need [Lean 4](https://lean-lang.org/install/), about 10 GB of free memory and about 11 GB of disk (mostly Lean and Mathlib).
@@ -85,8 +100,8 @@ Lean can't tell you whether the statements say what you think they say. For that
 | Path | What it is |
 | --- | --- |
 | [`Star-game-n-plus-3-step.pdf`](Star-game-n-plus-3-step.pdf) | The third step in ordinary mathematical prose. The Lean proof follows Section 2. Section 3 is the case `n ≡ 3 (mod 4)`, and Section 5 is the sizes 9 to 13 |
-| [`Star-game-cubic-graphs.pdf`](Star-game-cubic-graphs.pdf) | The proofs for cubic graphs: Bob wins on the 3-connected ones, the complete answer to Győrffy's question, and the 1/14 from the claw game with the other player going first |
-| `cubic/` | The programs for those proofs (`cubic_star.cpp` and `cubic_cuts.cpp`), the 13,784 openings (`fail-lists.txt`), the log of the full run (`run.txt`), a plain search of all 112 connected cubic graphs with up to 12 dots (`cubic_plain.py`), a script that follows the case analysis on all the small ones (`shrink.py`), and a second set of programs, written separately, that double checks the first (`second-program/`) |
+| [`Star-game-cubic-graphs.pdf`](Star-game-cubic-graphs.pdf) | The proofs for cubic graphs: Bob wins on all of them, the complete answer to Győrffy's question, and the 1/14 from the claw game with the other player going first |
+| `cubic/` | The programs for those proofs (`cubic_star.cpp` and `cubic_cuts.cpp`, plus `cubic_pieces.cpp` and `cubic_swap.cpp` for the second half), the 13,784 openings (`fail-lists.txt`), the 1,438 pieces (`parts.txt`), the logs of the full runs (`run.txt` and `run-pieces.txt`), a plain search of all 112 connected cubic graphs with up to 12 dots (`cubic_plain.py`), a script that follows the case analysis on all the small ones (`shrink.py`), and a second set of programs, written separately, that double checks the first (`second-program/`, with the second half in its folders `pieces/` and `rules/`) |
 | [`check_regular.py`](check_regular.py) | A small test of the 2-regular and 4-regular results (Python with `networkx`, runs in seconds) |
 | `Erdos778Star/` | Our Lean files, about 1,500 lines. The game argument is in `Steal.lean`, Bob's pairing in `Pairs.lean`, the degree counts in `Degree.lean` and `NotWin.lean`, the opening moves in `Opening.lean`, the final theorems in `StarAddThree.lean`, `Density.lean`, `ThreeOfFour.lean` and `Mirror.lean` |
 | `Erdos778Proof/` | 6 files copied unchanged from [YeiSimon/erdos-778-variants](https://github.com/YeiSimon/erdos-778-variants): the definitions and the `n+1` and `n+2` steps |

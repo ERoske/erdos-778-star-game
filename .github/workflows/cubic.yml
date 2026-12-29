@@ -85,3 +85,65 @@ jobs:
           pids=""
           for part in 0 1 2 3; do ./star_first graphs.txt $part 4 & pids="$pids $!"; done
           for p in $pids; do wait $p; done
+
+  second-half:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile
+        run: |
+          g++ -O2 -std=c++17 -pthread cubic/cubic_pieces.cpp -o cubic_pieces
+          g++ -O2 -std=c++17 -pthread cubic/cubic_swap.cpp -o cubic_swap
+      - name: Build the list of the 1,438 parts from scratch and compare it with the published one
+        run: |
+          ./cubic_pieces parts parts.txt 4
+          diff --strip-trailing-cr parts.txt cubic/parts.txt && echo "exactly the published list"
+      - name: The small boards (Lemma 8, Lemma 9 (e), Cases A3, B1, B2 and C)
+        run: ./cubic_pieces small parts.txt 4
+      - name: The boards of Cases A2 and B1
+        run: |
+          ./cubic_pieces cases cubic/fail-lists.txt 4 | tee cases.txt
+          grep -q "all *13784 | *430 *0 *430 | *1146 *68 *0 *1214" cases.txt
+      - name: The comparisons (Lemma 8 and Lemma 9 (a) to (d))
+        run: |
+          ./cubic_swap parts.txt 4 | tee swap.txt
+          for c in "h: 88 comparisons, yes 88 " "a: 422 comparisons, yes 422 " "b: 424 comparisons, yes 424 " "c: 424 comparisons, yes 424 " "d: 424 comparisons, yes 424 "; do grep -q "^$c" swap.txt; done
+
+  second-half-second-program:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile
+        run: |
+          cd cubic/second-program/pieces
+          for p in attacks games small safe compare_attack compare; do g++ -O2 -std=c++17 -mpopcnt -pthread -I ../linux $p.cpp -o $p; done
+          g++ -O2 -std=c++17 ../rules/rules.cpp -o rules
+      - name: The strategy in the proof of Lemma 7 against every play of Alice, and an exact search
+        run: |
+          python3 cubic/second-program/rules/diamond_hand.py
+          python3 cubic/second-program/rules/diamond_search.py
+      - name: The test of Section 10.2 word for word, for the parts with 6 and 8 vertices
+        run: |
+          cd cubic/second-program/pieces
+          ./rules ../rules/parts-6.txt 22 | tee rules.txt
+          ./rules ../rules/parts-8.txt 24 | tee -a rules.txt
+          test "$(grep -c 'A=1 B=1' rules.txt)" = 152
+      - name: All cases and all comparisons with its own solvers
+        run: |
+          cd cubic/second-program/pieces
+          bash pieces.sh ../../fail-lists.txt 4 | tee log.txt
+          for c in "^A all: .* one edge 430 .* two edges 0 " "^B all: .* alone 1146, one edge 68 .* two edges 0 " "^games 1644, won by Bob 1644" "44 parts, yes both ways 44," "211 parts, yes both ways 211," "^test b: 212 parts, yes (both ways, both players) 212," "^test a: 212 parts, yes (both ways, both players) 212," "^test 7: 212 parts, yes (both ways, both players) 212,"; do grep -q "$c" log.txt; done
+
+  twenty-dots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile
+        run: g++ -O2 -std=c++17 -pthread cubic/cubic_cuts.cpp -o cubic_cuts
+      - name: The star game on all 114,339 connected cubic graphs with 20 dots that are not 3-connected
+        run: |
+          ./cubic_cuts star 20 4 18 | tee star20.txt
+          grep -q "Bob wins 77460, Alice wins 0" star20.txt

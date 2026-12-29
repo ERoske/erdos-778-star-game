@@ -1,0 +1,115 @@
+Log of the runs for Sections 9 to 11 of Star-game-cubic-graphs.pdf (Version 2) on a laptop with 16 cores (Windows 11, Microsoft C++ 2019), December 29, 2026.
+(The text says vertex and edge, the programs say dot and line.) L0 and L1 are the two outer edges of a part.
+
+=== cubic_pieces parts parts.txt 4      (the 1,438 parts, the lists F and F'; 3 s)
+n =  6:      5 candidates,    5 parts,   5 in F,   4 in F'
+n =  8:     23 candidates,   22 parts,  20 in F,  16 in F'
+n = 10:    130 candidates,  110 parts,  89 in F,  76 in F'
+n = 12:    385 candidates,   85 parts,  36 in F,  40 in F'
+n = 14:    550 candidates,  247 parts,  47 in F,  61 in F'
+n = 16:   1055 candidates,  162 parts,  14 in F,  14 in F'
+n = 18:   1222 candidates,  289 parts,   0 in F,   0 in F'
+n = 20:   1557 candidates,  159 parts,   0 in F,   0 in F'
+n = 22:   1394 candidates,  179 parts,   0 in F,   0 in F'
+n = 24:   1302 candidates,   89 parts,   0 in F,   0 in F'
+n = 26:    916 candidates,   65 parts,   0 in F,   0 in F'
+n = 28:    641 candidates,   23 parts,   0 in F,   0 in F'
+n = 30:    333 candidates,    2 parts,   0 in F,   0 in F'
+n = 32:    143 candidates,    0 parts,   0 in F,   0 in F'
+n = 34:     32 candidates,    0 parts,   0 in F,   0 in F'
+n = 36:      2 candidates,    0 parts,   0 in F,   0 in F'
+n = 38:      0 candidates,    0 parts,   0 in F,   0 in F'
+total: 1438 parts, F 211, F' 212
+
+=== cubic_pieces small parts.txt 4      (Lemma 8, Lemma 9 (e), Cases A3, B1 with three parallel edges, B2, C; 26 s)
+Lemma 8, Bob has an attack: yes yes yes
+Case A3, Z and Z, Bob moves first, four ways: Bob Bob Bob Bob
+Case B1, three parallel edges, Alice moves first (L0 of Z at b or y): edge+Zb:Bob edge+Zy:Bob Zb+Zb:Bob Zb+Zy:Alice Zy+Zb:Alice Zy+Zy:Alice
+Case B2, w with E8, Alice moves first: Bob
+Lemma 9 (e), K(S), Alice moves first: 212 parts, Bob wins 211; Alice wins with E8
+K(E8), 1 time(s), Bob moves first: Bob
+K(E8), 2 time(s), Bob moves first: Bob
+Case C, E8 is safe: yes (1454 positions)
+
+=== cubic_pieces cases fail-lists.txt 5      (Cases A2 and B1)
+   n   pairs | Case A2 without attack: U on one line, on two, games won | Case B1 without attack: plain, U on one line, on two, games won
+   4       1 |      5    0      5 |      2    10    0     12
+   6       3 |     24    0     24 |      6    44    0     50
+   8      11 |    105    0    105 |     22    14    0     36
+  10      64 |     93    0     93 |    128     0    0    128
+  12     477 |    126    0    126 |    611     0    0    611
+  14    2772 |     64    0     64 |    228     0    0    228
+  16    2605 |     13    0     13 |     85     0    0     85
+  18    3552 |      0    0      0 |     51     0    0     51
+  20    2432 |      0    0      0 |     12     0    0     12
+  22    1103 |      0    0      0 |      1     0    0      1
+  24     552 |      0    0      0 |      0     0    0      0
+  26     181 |      0    0      0 |      0     0    0      0
+  28      28 |      0    0      0 |      0     0    0      0
+  30       3 |      0    0      0 |      0     0    0      0
+ all   13784 |    430    0    430 |   1146    68    0   1214
+310 s
+
+=== cubic_swap parts.txt 6      (h: Lemma 8, a to d: Lemma 9 (a) to (d); every comparison both ways round)
+h: 88 comparisons, yes 88 (8 of them without Lemma 7), 697116 steps, at most 32589 for one, 0 s
+d: 424 comparisons, yes 424 (0 of them without Lemma 7), 58668764 steps, at most 999497 for one, 64 s
+a: 422 comparisons, yes 422 (30 of them without Lemma 7), 22153611 steps, at most 431153 for one, 21 s
+c: 424 comparisons, yes 424 (8 of them without Lemma 7), 351498600 steps, at most 6222909 for one, 283 s
+b: 424 comparisons, yes 424 (10 of them without Lemma 7), 1743259831 steps, at most 77269233 for one, 1580 s
+
+=== cubic_cuts star 20 4 18      (without the proof: the star game on all graphs with 20 dots that are not 3-connected; last line)
+n = 20: 114339 graphs with a cut of one or two lines, 2856753 first lines; Bob's attack fails after   77460 of them, star games: Bob wins 77460, Alice wins 0, replays that failed 0, 1005529932 steps, 1115954 positions replayed, 4407 s
+
+=== second-program/pieces/pieces.sh ../../fail-lists.txt 6      (7 minutes 46 seconds)
+parts 1438 F0 211 hanging 19 sizes [(6, 5), (8, 20), (10, 89), (12, 36), (14, 47), (16, 14)]
+F0' 231 hanging 19 sizes [(4, 1), (6, 5), (8, 20), (10, 90), (12, 40), (14, 61), (16, 14)]
+F0 subset of F0': True ; only in F0': 4,0 10,68 12,74 12,77 12,80 12,83 14,186 14,189 14,192 14,196 14,199 14,203 14,206 14,209 14,212 14,222 14,225 14,228 14,231 14,234
+E8 in F0, F0': True True
+A all: boards 13784; without attack: alone 13784, one edge 430 of 350164, two edges 0 of 1940
+B all: boards 27568; without attack: alone 1146, one edge 68 of 700328, two edges 0 of 1398
+games 1644, won by Bob 1644; 272 thread-seconds, 50 s
+K(8,17) Bob first: Bob (0.0 s, 0 nodes)
+K(8,17): ALICE (0.0 s, 200 nodes)
+2 x K(8,17) Bob first: Bob (0.0 s, 15 nodes)
+2 x K(8,17) Alice first (not claimed): ALICE (0.0 s, 0 nodes)
+mode 9, max 99: boards 234, Bob wins 232, Alice 2; 16 thread-seconds, longest 1.0
+B1 edge+Z, L0 at b: Bob (0.0 s, 2 nodes)
+A3 Z+Z, L0 at aa, Bob first: Bob (0.0 s, 0 nodes)
+B1 edge+Z, L0 at y: Bob (0.0 s, 4 nodes)
+A3 Z+Z, L0 at ab, Bob first: Bob (0.0 s, 6 nodes)
+A3 Z+Z, L0 at ba, Bob first: Bob (0.0 s, 8 nodes)
+A3 Z+Z, L0 at bb, Bob first: Bob (0.0 s, 0 nodes)
+B1 Z+Z, L0 at bb: Bob (0.0 s, 3 nodes)
+B1 Z+Z, L0 at yb: ALICE (0.0 s, 6 nodes)
+B1 Z+Z, L0 at by: ALICE (0.0 s, 7 nodes)
+B1 Z+Z, L0 at yy: ALICE (0.0 s, 4 nodes)
+B2 with E8, 15 edges: Bob (0.0 s, 805 nodes)
+mode 1, max 99: boards 11, Bob wins 8, Alice 3; 0 thread-seconds, longest 0.0
+8,17: 14 edges, safe 1 (positions 115)
+side a with w(8,17) and w(8,17), 28 edges, Alice first: Bob
+>= 6,4: 44 parts, yes both ways 44, no 0, limit 0
+>= 6,4: 211 parts, yes both ways 211, no 0, limit 0
+test b: 212 parts, yes (both ways, both players) 212, no 0, limit 0; 4 s
+test a: 212 parts, yes (both ways, both players) 212, no 0, limit 0; 27 s
+7 16,11: yes  (1261508 steps, 53.0 s)
+7 16,7: yes  (1484322 steps, 69.5 s)
+7 16,5: yes  (1592124 steps, 72.9 s)
+7 16,15: yes  (1020027 steps, 45.5 s)
+7 16,13: yes  (1972058 steps, 101.8 s)
+7 16,19: yes  (1103162 steps, 45.9 s)
+7 16,3: yes  (2526812 steps, 128.4 s)
+7 16,28: yes  (802372 steps, 31.1 s)
+7 16,17: yes  (1453041 steps, 63.9 s)
+7 16,30: yes  (815028 steps, 33.6 s)
+7 16,9: yes  (2685617 steps, 138.6 s)
+7 16,34: yes  (1949679 steps, 91.9 s)
+7 16,42: yes  (1787181 steps, 85.8 s)
+7 16,38: yes  (2057355 steps, 96.3 s)
+test 7: 212 parts, yes (both ways, both players) 212, no 0, limit 0; 301 s
+
+=== second-program/rules: rules parts-6.txt 22 and rules parts-8.txt 24
+32 of 32 and 120 of 120 lines with A=1 B=1
+
+=== second-program/rules/diamond_hand.py
+{'states': 296, 'lines': 442, 'forced': 35}
+problems: 0
