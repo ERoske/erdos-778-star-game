@@ -2,7 +2,7 @@
 
 Alice and Bob take turns drawing lines on a graph, one line per turn, Alice in red and going first, Bob in blue, until every line is taken. Alice wins the star game if the most red lines at any one dot is strictly more than the most blue lines at any one dot. Otherwise Bob wins. On the complete graph with `n` dots that's `Star(n)`, and who wins it is one of the questions in [Erdős Problem #778](https://www.erdosproblems.com/778). It's still open.
 
-Cambie and Provoost [conjecture](https://arxiv.org/abs/2505.03497) that Bob wins on every regular graph (same number of lines at every dot) except `K_2` and `K_3`. Nothing here settles that, but there are 3 pieces of it in this repository (all the graphs with 2, 3 or 4 lines at every dot).
+Cambie and Provoost [conjecture](https://arxiv.org/abs/2505.03497) that Bob wins on every regular graph (same number of lines at every dot) except `K_2` and `K_3`. Nothing here settles that, but there are 4 pieces of it in this repository (all the graphs with 2, 3 or 4 lines at every dot, and the ones with 5 as long as they don't have more than 14 dots).
 
 ## Bob wins on every 4-regular graph
 
@@ -31,6 +31,14 @@ The proof is in [its own PDF](Star-game-cubic-graphs.pdf) and, unlike the 4-regu
 
 I also had a program play all 2,856,753 openings on the 114,339 connected cubic graphs with 20 dots that do come apart, which doesn't use the second half at all (it's just a test), and Bob never lost.
 
+## Bob wins on every 5-regular graph with up to 14 dots
+
+This is the next one up, and it isn't finished. What's done (new as of December 30, 2026, and no, I haven't seen this one anywhere else either) is every graph with 5 lines at every dot and 14 dots or fewer. There are 3,467,299 of those, counting the few that come in 2 separate pieces. Alice has 121,315,555 ways to start on them, and a program found Bob a winning answer to every single one.
+
+That doesn't prove it for the bigger ones, of course, but if the conjecture is wrong for 5 lines at every dot, the smallest graph where it goes wrong has at least 16 dots (5-regular graphs never have an odd number of them). And I won't get to 16 by checking every graph, because you'd have to go through 2,585,136,675 connected ones with that many dots (my laptop has other things to do).
+
+Bob wins if he gets 4 blue lines at some dot and at least 1 at every dot, because then Alice can't have 5 anywhere. So he answers her first line with one somewhere else that doesn't threaten anything yet, and after that he only makes moves she has to answer, until he's sure of both. The program follows everything she could possibly do in between. With 6 or 8 dots there isn't enough room to play like that, so on those 4 graphs it searches the whole game instead.
+
 ## Who can get all 3 lines at a dot?
 
 Bob's attack is a game of its own (the claw game), and people were already studying it. Forget the red and blue stars for a minute. The first player wants all 3 lines at some dot, any dot, and the second player tries to stop it. [Győrffy's paper](https://arxiv.org/abs/2608.11007) asks which cubic graphs the second player can do that on, and conjectures that the Petersen graph isn't one of them.
@@ -57,7 +65,7 @@ Malekshahian and Spiro proved that if Alice wins `Star(n)` and `n ≥ 3`, then B
 
 ## How this was made
 
-I'm a data scientist (MSDS from SMU) with an interest in number theory and mathematics, and I've been working on this problem with AI (Anthropic's Claude). Claude wrote the proofs and the code. I've read the PDF on the third step and checked the 4-regular proof by hand, and Lean has accepted everything in the table. The cubic proofs are brand new, so I haven't checked those by hand yet, but I do have 2 separately written programs that agree on the computer part, and GitHub [reran both](https://github.com/ERoske/erdos-778-star-game/actions/workflows/cubic.yml) on its own machines. As far as I know, no mathematician has read any of it yet, so if you find a mistake, please open an issue.
+I'm a data scientist (MSDS from SMU) with an interest in number theory and mathematics, and I've been working on this problem with AI (Anthropic's Claude). Claude wrote the proofs and the code. I've read the PDF on the third step and checked the 4-regular proof by hand, and Lean has accepted everything in the table. The cubic proofs are brand new, so I haven't checked those by hand yet, but I do have 2 separately written programs that agree on the computer part, and GitHub [reran both](https://github.com/ERoske/erdos-778-star-game/actions/workflows/cubic.yml) on its own machines. The 5-regular part is nothing but a program, and [here's GitHub's rerun](https://github.com/ERoske/erdos-778-star-game/actions/workflows/five-regular.yml) of that one. As far as I know, no mathematician has read any of it yet, so if you find a mistake, please open an issue.
 
 ## Check it yourself
 
@@ -83,6 +91,18 @@ g++ -O2 -std=c++17 -pthread cubic/cubic_swap.cpp -o cubic_swap
 ./cubic_pieces small parts.txt 6         # the really small ones
 ```
 
+The 5-regular graphs with up to 12 dots take about a minute:
+
+```bash
+g++ -O2 -std=c++17 -pthread five-regular/five_regular.cpp -o five_regular
+for n in 6 8 10 12; do ./five_regular graphs $n 6 g$n.bin; done    # every graph with that many dots
+for n in 6 8; do ./five_regular full g$n.bin $n; done              # these get a search of the whole game
+for n in 10 12; do ./five_regular solve g$n.bin $n 6; done         # Bob's answer to every first line
+./five_regular play g12.bin 12 100000 1                            # 100,000 whole games against a random Alice
+```
+
+14 dots works the same way (`graphs 14` and then `solve`), but plan on a day.
+
 For the Lean part you need [Lean 4](https://lean-lang.org/install/), about 10 GB of free memory and about 11 GB of disk (mostly Lean and Mathlib).
 
 ```bash
@@ -102,6 +122,7 @@ Lean can't tell you whether the statements say what you think they say. For that
 | [`Star-game-n-plus-3-step.pdf`](Star-game-n-plus-3-step.pdf) | The third step in ordinary mathematical prose. The Lean proof follows Section 2. Section 3 is the case `n ≡ 3 (mod 4)`, and Section 5 is the sizes 9 to 13 |
 | [`Star-game-cubic-graphs.pdf`](Star-game-cubic-graphs.pdf) | The proofs for cubic graphs: Bob wins on all of them, the complete answer to Győrffy's question, and the 1/14 from the claw game with the other player going first |
 | `cubic/` | The programs for those proofs (`cubic_star.cpp` and `cubic_cuts.cpp`, plus `cubic_pieces.cpp` and `cubic_swap.cpp` for the second half), the 13,784 openings (`fail-lists.txt`), the 1,438 pieces (`parts.txt`), the logs of the full runs (`run.txt` and `run-pieces.txt`), a plain search of all 112 connected cubic graphs with up to 12 dots (`cubic_plain.py`), a script that follows the case analysis on all the small ones (`shrink.py`), and a second set of programs, written separately, that double checks the first (`second-program/`, with the second half in its folders `pieces/` and `rules/`) |
+| `five-regular/` | The program for the 5-regular graphs (`five_regular.cpp`), the version I had before that one (`older_program.cpp`, which gets the same answers on everything with 10 or 12 dots and on 2,400 random graphs with 14), and the logs (`run.txt`) |
 | [`check_regular.py`](check_regular.py) | A small test of the 2-regular and 4-regular results (Python with `networkx`, runs in seconds) |
 | `Erdos778Star/` | Our Lean files, about 1,500 lines. The game argument is in `Steal.lean`, Bob's pairing in `Pairs.lean`, the degree counts in `Degree.lean` and `NotWin.lean`, the opening moves in `Opening.lean`, the final theorems in `StarAddThree.lean`, `Density.lean`, `ThreeOfFour.lean` and `Mirror.lean` |
 | `Erdos778Proof/` | 6 files copied unchanged from [YeiSimon/erdos-778-variants](https://github.com/YeiSimon/erdos-778-variants): the definitions and the `n+1` and `n+2` steps |

@@ -1,0 +1,117 @@
+Log of the runs of five_regular.cpp and older_program.cpp on a laptop with 16 cores (Windows 11, Microsoft C++ 2019), December 30, 2026,
+and on the machines of GitHub Actions the same day.
+
+--- 1. All 5-regular graphs with 6, 8, 10 and 12 dots (laptop)
+
+=== five_regular graphs 6 4 g6.bin  (1 seconds)
+n = 6: 1 graphs, 1 of them connected
+
+=== five_regular graphs 8 4 g8.bin  (1 seconds)
+n = 8: 3 graphs, 3 of them connected
+
+=== five_regular graphs 10 4 g10.bin  (1 seconds)
+n = 10: 60 graphs, 60 of them connected
+
+=== five_regular graphs 12 4 g12.bin  (2 seconds)
+n = 12: 7849 graphs, 7848 of them connected
+
+=== five_regular full g6.bin 6  (the whole game, no strategy, 1 seconds)
+n = 6: 1 graphs, 15 first lines, Alice wins after 0 of them (plain search, 140913 positions)
+
+=== five_regular full g8.bin 8  (the whole game, no strategy, 16 seconds)
+n = 8: 3 graphs, 60 first lines, Alice wins after 0 of them (plain search, 36043814 positions)
+
+=== five_regular solve g10.bin 10 4  (Bob's answer to every first line, 1 seconds)
+n = 10, part 0 of 1: 60 graphs, 1500 first lines, 0 without a winning answer, 0 bad graphs
+
+=== five_regular solve g12.bin 12 4  (Bob's answer to every first line, 36 seconds)
+n = 12, part 0 of 1: 7849 graphs, 235470 first lines, 0 without a winning answer, 0 bad graphs
+
+=== five_regular play g10.bin 10 20000 1  (whole games against a random Alice, 9 seconds)
+n = 10: 20000 whole games, Alice won 0, Bob did not know what to do in 0, forcing moves 30871 (at most 6 in one game)
+
+=== five_regular play g12.bin 12 20000 1  (whole games against a random Alice, 13 seconds)
+n = 12: 20000 whole games, Alice won 0, Bob did not know what to do in 0, forcing moves 30336 (at most 5 in one game)
+
+--- 2. The same graphs with the older program (laptop; "openings" are Alice's first lines)
+
+=== older_program any g10.txt 0 1 6  (60 graphs, 1 seconds)
+n=10 part 0/1 D=6 graphs 60 openings 1500 no winning first move 0 | pairs tests 10299479 aug 296110
+
+=== older_program any g12.txt 0 4 6  (7,849 graphs, part 0 of 4, 2 minutes)
+n=12 part 0/4 D=6 graphs 1963 openings 58890 no winning first move 0 | pairs tests 495446507 aug 12016391
+
+=== older_program any g12.txt 1 4 6  (7,849 graphs, part 1 of 4, 2 minutes)
+n=12 part 1/4 D=6 graphs 1962 openings 58860 no winning first move 0 | pairs tests 496275909 aug 11957545
+
+=== older_program any g12.txt 2 4 6  (7,849 graphs, part 2 of 4, 2 minutes)
+n=12 part 2/4 D=6 graphs 1962 openings 58860 no winning first move 0 | pairs tests 497065680 aug 11658628
+
+=== older_program any g12.txt 3 4 6  (7,849 graphs, part 3 of 4, 2 minutes)
+n=12 part 3/4 D=6 graphs 1962 openings 58860 no winning first move 0 | pairs tests 495590170 aug 11885180
+
+--- 3. 14 dots with the older program (laptop)
+
+=== older_program any on 10 lists of 240 random connected graphs
+n=14 part 0/1 D=6 graphs 240 openings 8400 no winning first move 0 | pairs tests 116616460 aug 2682130
+n=14 part 0/1 D=6 graphs 240 openings 8400 no winning first move 0 | pairs tests 117579902 aug 2762608
+n=14 part 0/1 D=6 graphs 240 openings 8400 no winning first move 0 | pairs tests 117232187 aug 2677160
+n=14 part 0/1 D=6 graphs 240 openings 8400 no winning first move 0 | pairs tests 116755264 aug 2896663
+n=14 part 0/1 D=6 graphs 240 openings 8400 no winning first move 0 | pairs tests 116608460 aug 2731588
+n=14 part 0/1 D=6 graphs 240 openings 8400 no winning first move 0 | pairs tests 116444164 aug 2745451
+n=14 part 0/1 D=6 graphs 240 openings 8400 no winning first move 0 | pairs tests 117364689 aug 2707441
+n=14 part 0/1 D=6 graphs 240 openings 8400 no winning first move 0 | pairs tests 117996439 aug 2672801
+n=14 part 0/1 D=6 graphs 240 openings 8400 no winning first move 0 | pairs tests 117227975 aug 2785046
+n=14 part 0/1 D=6 graphs 240 openings 8400 no winning first move 0 | pairs tests 117722233 aug 2684649
+
+=== older_program any on the 3 graphs that come in 2 pieces
+n=14 part 0/1 D=6 graphs 3 openings 105 no winning first move 0 | pairs tests 701130 aug 293388
+
+The very first run through all 3,459,383 connected graphs with 14 dots was made on the laptop on December 29 and 30 with a faster version of
+the older program (not in this folder, because five_regular.cpp replaces it): 121,078,405 first lines, 0 without a winning answer.
+
+--- 4. 14 dots with five_regular.cpp on GitHub's machines
+
+Run: https://github.com/ERoske/erdos-778-star-game/actions/runs/52722997179 (4 processors for each job, compiled with g++)
+
+=== five_regular graphs 14 4 g14.bin  (18 minutes)
+n = 14: 3459386 graphs, 3459383 of them connected
+
+=== five_regular solve g14.bin 14 4 PART 8, and then 100,000 whole games against a random Alice in each part  (54 to 87 minutes a part)
+n = 14, part 0 of 8: 432424 graphs, 15134840 first lines, 0 without a winning answer, 0 bad graphs
+n = 14: 100000 whole games, Alice won 0, Bob did not know what to do in 0, forcing moves 157430 (at most 5 in one game)
+n = 14, part 1 of 8: 432424 graphs, 15134840 first lines, 0 without a winning answer, 0 bad graphs
+n = 14: 100000 whole games, Alice won 0, Bob did not know what to do in 0, forcing moves 157249 (at most 5 in one game)
+n = 14, part 2 of 8: 432423 graphs, 15134805 first lines, 0 without a winning answer, 0 bad graphs
+n = 14: 100000 whole games, Alice won 0, Bob did not know what to do in 0, forcing moves 157000 (at most 5 in one game)
+n = 14, part 3 of 8: 432423 graphs, 15134805 first lines, 0 without a winning answer, 0 bad graphs
+n = 14: 100000 whole games, Alice won 0, Bob did not know what to do in 0, forcing moves 157131 (at most 5 in one game)
+n = 14, part 4 of 8: 432423 graphs, 15134805 first lines, 0 without a winning answer, 0 bad graphs
+n = 14: 100000 whole games, Alice won 0, Bob did not know what to do in 0, forcing moves 157282 (at most 5 in one game)
+n = 14, part 5 of 8: 432423 graphs, 15134805 first lines, 0 without a winning answer, 0 bad graphs
+n = 14: 100000 whole games, Alice won 0, Bob did not know what to do in 0, forcing moves 157554 (at most 5 in one game)
+n = 14, part 6 of 8: 432423 graphs, 15134805 first lines, 0 without a winning answer, 0 bad graphs
+n = 14: 100000 whole games, Alice won 0, Bob did not know what to do in 0, forcing moves 156970 (at most 5 in one game)
+n = 14, part 7 of 8: 432423 graphs, 15134805 first lines, 0 without a winning answer, 0 bad graphs
+n = 14: 100000 whole games, Alice won 0, Bob did not know what to do in 0, forcing moves 157247 (at most 5 in one game)
+
+Together: 3,459,386 graphs, 121,078,510 first lines, 0 without a winning answer.
+
+=== the runs of parts 1 and 2 above, repeated there with 6 to 12 dots  (4 minutes)
+n = 6: 1 graphs, 1 of them connected
+n = 8: 3 graphs, 3 of them connected
+n = 10: 60 graphs, 60 of them connected
+n = 12: 7849 graphs, 7848 of them connected
+n = 6: 1 graphs, 15 first lines, Alice wins after 0 of them (plain search, 140913 positions)
+n = 8: 3 graphs, 60 first lines, Alice wins after 0 of them (plain search, 36043814 positions)
+n = 10, part 0 of 1: 60 graphs, 1500 first lines, 0 without a winning answer, 0 bad graphs
+n = 12, part 0 of 1: 7849 graphs, 235470 first lines, 0 without a winning answer, 0 bad graphs
+n = 10: 200000 whole games, Alice won 0, Bob did not know what to do in 0, forcing moves 308140 (at most 6 in one game)
+n = 10: 200000 whole games, Alice won 0, Bob did not know what to do in 0, forcing moves 308171 (at most 6 in one game)
+n = 12: 200000 whole games, Alice won 0, Bob did not know what to do in 0, forcing moves 302938 (at most 6 in one game)
+n = 12: 200000 whole games, Alice won 0, Bob did not know what to do in 0, forcing moves 302923 (at most 6 in one game)
+n=10 part 0/1 D=6 graphs 60 openings 1500 no winning first move 0 | pairs tests 10299479 aug 296110
+n=12 part 0/4 D=6 graphs 1963 openings 58890 no winning first move 0 | pairs tests 484846678 aug 12201059
+n=12 part 1/4 D=6 graphs 1962 openings 58860 no winning first move 0 | pairs tests 486376572 aug 12150129
+n=12 part 2/4 D=6 graphs 1962 openings 58860 no winning first move 0 | pairs tests 486527103 aug 11784254
+n=12 part 3/4 D=6 graphs 1962 openings 58860 no winning first move 0 | pairs tests 485469981 aug 12032844
