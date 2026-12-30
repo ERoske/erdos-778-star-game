@@ -1,0 +1,93 @@
+name: 5-regular graphs check
+
+on:
+  push:
+    paths:
+      - "five-regular/**"
+      - ".github/workflows/five-regular.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  up-to-12-dots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile
+        run: |
+          g++ -O2 -std=c++17 -pthread five-regular/five_regular.cpp -o five_regular
+          g++ -O2 -std=c++17 -mpopcnt five-regular/older_program.cpp -o older_program
+      - name: All graphs with 6, 8, 10 and 12 dots
+        run: |
+          ./five_regular graphs 6 4 g6.bin | tee log.txt
+          ./five_regular graphs 8 4 g8.bin | tee -a log.txt
+          ./five_regular graphs 10 4 g10.bin | tee -a log.txt
+          ./five_regular graphs 12 4 g12.bin | tee -a log.txt
+          grep -q "^n = 6: 1 graphs, 1 of them" log.txt
+          grep -q "^n = 8: 3 graphs, 3 of them" log.txt
+          grep -q "^n = 10: 60 graphs, 60 of them" log.txt
+          grep -q "^n = 12: 7849 graphs, 7848 of them" log.txt
+      - name: 6 and 8 dots by a plain search of the whole game
+        run: |
+          ./five_regular full g6.bin 6
+          ./five_regular full g8.bin 8
+      - name: Bob's answer to every first line with 10 and 12 dots
+        run: |
+          ./five_regular solve g10.bin 10 4
+          ./five_regular solve g12.bin 12 4
+      - name: Whole games to the last line, Bob's strategy against a random Alice
+        run: |
+          pids=""
+          for seed in 1 2; do ./five_regular play g10.bin 10 200000 $seed & pids="$pids $!"; ./five_regular play g12.bin 12 200000 $seed & pids="$pids $!"; done
+          for p in $pids; do wait $p; done
+      - name: The older program on the same graphs
+        run: |
+          ./five_regular text g10.bin 10 g10.txt
+          ./five_regular text g12.bin 12 g12.txt
+          ./older_program any g10.txt 0 1 6 | tee older.txt
+          pids=""
+          for part in 0 1 2 3; do ./older_program any g12.txt $part 4 6 > older$part.txt & pids="$pids $!"; done
+          for p in $pids; do wait $p; done
+          cat older?.txt | tee -a older.txt
+          test "$(grep -c 'no winning first move 0 ' older.txt)" = 5
+          if grep -q NONE older.txt; then exit 1; fi
+
+  list-of-14-dots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile
+        run: g++ -O2 -std=c++17 -pthread five-regular/five_regular.cpp -o five_regular
+      - name: All 3,459,386 graphs with 14 dots
+        run: |
+          ./five_regular graphs 14 4 g14.bin | tee log.txt
+          grep -q "^n = 14: 3459386 graphs, 3459383 of them" log.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: graphs-14
+          path: g14.bin
+          retention-days: 5
+
+  solve-14-dots:
+    needs: list-of-14-dots
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: graphs-14
+      - name: Compile
+        run: g++ -O2 -std=c++17 -pthread five-regular/five_regular.cpp -o five_regular
+      - name: Bob's answer to every first line on every graph with 14 dots, part ${{ matrix.part }} of 8
+        run: |
+          ./five_regular solve g14.bin 14 4 ${{ matrix.part }} 8
+          ./five_regular play g14.bin 14 100000 ${{ matrix.part }}
