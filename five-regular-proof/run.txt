@@ -1,0 +1,345 @@
+Log of step_tests.cpp, 31 December 2026, one laptop (Windows, MSVC build), one thread per run, 300 seconds per run.
+
+Runs: S 401, L 402, N 403, N 404, M 405, Q 406, Q 407, O 408, K 409 (mode and seed; the modes are explained at the top of the program).
+Every run ended with exit code 0. The runs stop by the clock, so the counts change from run to run.
+
+Deliberate mistakes (last argument 1 to 16, one at a time, runs of 12 to 75 seconds): the program reported every one of them.
+  mistake  noticed in mode (number of failed checks)
+        1  L (15915), N (3611), M (71458)
+        2  L (1327), N (2115), M (3084)
+        3  L (419), N (2432), M (4523)
+        4  L (40), N (37), M (79)
+        5  L (191), N (829), M (253)
+        6  L (16632), N (10550), M (77500)
+        7  L (543), N (5281), M (11982)
+        8  L (590), N (623), M (187)
+        9  L (78), N (214)
+       10  L (36), N (14), M (329)
+       11  M (33), M (3), N (6), in runs of 75 seconds
+       12  O (1040)
+       13  O (15274)
+       14  S (34915), L (919), N (36046), M (7331)
+       15  S (1205)
+       16  M (17992), Q (7725): the definition of "disturbs" from the earlier draft
+
+Columns of the table: name of the check, number of checks, failures, then for inequalities the smallest slack that occurred and how often it was 0.
+
+runs: run_K_409.txt run_L_402.txt run_M_405.txt run_N_403.txt run_N_404.txt run_O_408.txt run_Q_406.txt run_Q_407.txt run_S_401.txt
+graphs: {'planted radius 9, n~699300': 1, 'girth 3': 517, 'girth 4': 492, 'girth 5': 404, 'girth 6': 102, 'planted radius 3': 28, 'planted radius 5': 6, 'planted radius 6': 1, 'n=10 girth 3': 374, 'n=12 girth 3': 545, 'n=12 girth 4': 166, 'n=14 girth 3': 529, 'n=14 girth 4': 210, 'n=16 girth 3': 302, 'n=16 girth 4': 119, 'n=6 girth 3': 384, 'n=8 girth 3': 389}
+total checks 174148334 failures 0
+(1): P <= sum over children of 3-m(v)                                                         63352       0      0      1901
+(2): taking a child out of A changes P by 2m-7                                               243113       0
+(2): taking a vertex that is no child out of A changes P by 2out-5                           667838       0
+(3) with the real shortest cycle g instead of 23: |L| >= g-t, t=1                            473428       0      0     27211
+(3) with the real shortest cycle g instead of 23: |L| >= g-t, t=2                            235647       0      0     25431
+(3) with the real shortest cycle g instead of 23: |L| >= g-t, t=3                            119122       0      0      2053
+(3) with the real shortest cycle g instead of 23: |L| >= g-t, t=4                             32582       0      0        69
+(4): gains at a threatening object sum to at least 5                                         317120       0      0    119756
+1: second edge of the pair is free when the owner is not covered                            3239080       0
+1a (flow): good after Alice's first edge                                                       8122       0
+1a: nothing is parked by the first edge                                                       12070       0
+1a: s(X)>=1 after Alice's first edge                                                           7045       0      1         0
+1a: s(X)>=|X|/2-1, s>=2 for one vertex, s>=4 for two                                           7045       0
+1b (flow): s(X)>=1 before Alice's edge                                                      1782931       0
+1b (flow): the position is good again after parking                                           43349       0
+1b: after Alice's edge s(X)>=0 (matching for all bare vertices exists)                     21909033       0
+1b: every vertex of L gets two live edges, all different                                   21909033       0
+1b: s(X)>=0 for all X after Alice's edge                                                     117430       0      0     26469
+1b: s(X)>=1 for all X before Alice's edge                                                     77987       0      0     65053
+1b: the position is good (all sets X)                                                        122081       0      0    100186
+1b: union of the sets with s=0 = set parked by the flow                                      117430       0
+1c: at the end every vertex is covered                                                      1511659       0
+2: at the end x has four blue edges                                                           80021       0
+2a: Bob gets four blue edges                                                                  71694       0
+2b: at Bob's next free move x has three blue edges and a free edge                          2945432       0
+2b: exchanges do not touch x                                                                 166954       0
+3: s(X)+s(Y) = s(X u Y)+s(X n Y)+d                                                          2179080       0
+3a (flow): exactly the vertices of the maximal lump are parked                               178107       0
+3a (flow): parked set is the maximal lump, or empty                                           33739       0
+3a: a dead edge parks nothing                                                                 16256       0
+3a: a live edge meets at most one maximal lump                                              1147335       0
+3a: exactly the maximal lump met by Alice's live edge is parked (else nothing)              1041644       0
+3b: a lump is connected by live edges                                                        158547       0
+3c in Lemma 5: |E| = a2-a0+2 and i(L) = 3a0+2a1+a2-1                                        1531217       0
+3c: inside = 3a0+2a1+a2-1                                                                    158547       0
+3c: leaving = a2-a0+2                                                                        158547       0
+3d: at least 3-h(v) live edges to the rest of the lump                                       158547       0
+6 (walk): P at the start                                                                        181       0      0       176
+6, full size k=5, z=0, Case B: P >= 2                                                             6       0      0         4
+6: Alice's reply cannot park anything (no lump next to p_{i-1})                                 280       0
+6: after the steps the sets are legal                                                           681       0
+6: at most one branch at w contains a' or b'                                                    181       0      0       120
+6: at most z edges between A and Z                                                          1199643       0      0    553340
+6: k steps increase P by at least 2k                                                            681       0      0       656
+6: no lump after Bob's first edge (flow)                                                     329637       0
+6: nothing is parked after Alice's second edge                                                  181       0
+6: nothing is parked after cd, the position is good                                            2341       0
+6: p_{i-1} hot, p_i its child, its neighbors in A and not next to an object                     280       0
+6: p_{i-1} stays an object, as a half                                                           780       0
+6: s(X)>=2 for all X after Bob's first edge (brute force)                                     71530       0      0     71530
+6: taking w' out of O costs 16-4theta                                                           654       0
+6: the direct reply costs at most 7                                                             780       0      0       757
+6: the direct reply parks nothing                                                               780       0
+6: the step increases P by 9                                                                    280       0
+6: the vertices of A are fresh                                                              1199643       0
+6: then at most one hot object is not stuck                                                     654       0
+6A: P >= -3-z                                                                                 53440       0      0     23960
+6A: at most 19 edges between A and {a,b,d,w,w'}                                               53440       0      0     27240
+6A: no ripe vertex, I=0                                                                       53440       0
+6A: sets are legal                                                                            53440       0
+6A: w is hot, its four neighbors other than w' are in A                                       53440       0
+6B common vertex: P >= 8-z                                                                    53440       0      0     18150
+6B common vertex: j=0                                                                         53440       0
+6B: P >= 8-2theta-z                                                                         1146203       0      0    414106
+6B: j<=1                                                                                    1146203       0      0    213760
+6B: sets are legal, u and v are hot                                                         1146203       0
+6B: there are 8-j children                                                                  1146203       0
+Bob's move hc does not change P                                                             1124987       0
+Bob's move pc changes P by 2m(c)-7                                                           410608       0
+Bob's move pc: change >= -5 (half h) or >= 1 (hot h)                                         410608       0      0    154216
+Bob's move xp changes P by 2m-7                                                              216278       0
+Case 1 ends with at most one hot object not stuck, and it is p                                50419       0
+Case 1 ends with legal sets                                                                   50419       0
+Case 1, lump with an edge to the walker p: change >= |L|-11+5-7                                8617       0      1         0
+Case 1, lump without edge to p: change >= |L|-11+5                                             9449       0      0         1
+Case 1, no lump, q in A: drop <= 7-m                                                          17350       0      0      1939
+Case 1, no lump, q in A: total change >= 2-m                                                  17350       0      0      1921
+Case 1, no lump, q not in A: drop <= 5                                                        15003       0      0      3802
+Case 1, no lump, q not in A: total change >= 4-2m                                             15003       0      0      3673
+Case 1: Bob's move changes P by 9-2m (<=)                                                     17707       0      0     17707
+Case 1: Bob's move changes P by 9-2m (>=)                                                     17707       0      0     17707
+Case 1: condition (ii) still holds                                                            17707       0
+Case 1: gains at p sum to at least -7                                                          8617       0      0      3083
+Case 1: p is hot after xp                                                                     17707       0
+Case 1: p is the only hot object that may be not stuck                                        17707       0
+Case 1: q in A is a child of x with m(q)>=m                                                   17350       0
+Case 1: q is not p                                                                            32353       0
+Case 2 ends with all hot objects stuck                                                       568363       0
+Case 2 ends with legal sets                                                                  568363       0
+Case 2, first reply disturbs: change >= |L|-6                                                144001       0      2         0
+Case 2, first reply does not disturb: loss <= 7                                              410608       0      0      1426
+Case 2, first reply parks a lump, does not disturb: change >= |L|-11+5                         8984       0      1         0
+Case 2, second reply direct and disturbs, h half: change >= |L|-11+10                         79252       0      0        11
+Case 2, second reply direct and disturbs, h hot: change >= |L|-11+6                           23427       0      3         0
+Case 2, second reply does not disturb: loss <= 5                                            1124987       0      0     80717
+Case 2, second reply indirect: change >= |L|-11+10                                           185504       0      2         0
+Case 2: a first reply that does not disturb is direct                                        414712       0
+Case 2: all hot objects are stuck after xp                                                   239246       0
+Case 2: m(c)>=1 if h is a half, >=4 if h is hot                                              239246       0      0     95279
+L4 4a: child of another vertex than w                                                        532949       0      0     49215
+L4 4a: child of w, m=0                                                                        25401       0      0     25401
+L4 4a: child of w, m=1                                                                        49215       0      0     28907
+L4 4a: child of w, m=2                                                                        53601       0      0     14000
+L4 4a: child of w, m=3                                                                        83052       0      0      5105
+L4 4a: child of w, m=4                                                                        31844       0      0       575
+L4 4a: fresh vertex not in A                                                                1675799       0      1         0
+L4 4a: hurt vertex                                                                          1021617       0      0    707682
+L4 4a: vertex of A, not a child                                                             1432955       0      2         0
+L4 4b: half                                                                                  159456       0      0     27296
+L4 4b: stuck hot object                                                                      508821       0      1         0
+L4 4c: hot object, not stuck                                                                 103906       0      0     12377
+L4 4d: covered, no object                                                                   1230516       0      0   1230516
+L4 in a reply without lump: (4): threatening (i), last live edge                              94187       0      0     94187
+L4 in a reply without lump: (4): threatening (ii), first live edge                           455290       0      0    455290
+L4 in a reply without lump: 4a: child of another vertex than w                               153514       0      0      8331
+L4 in a reply without lump: 4a: child of w, m=0                                                6564       0      0      6564
+L4 in a reply without lump: 4a: child of w, m=1                                               37109       0      0     19794
+L4 in a reply without lump: 4a: child of w, m=2                                               75648       0      0     17293
+L4 in a reply without lump: 4a: child of w, m=3                                               83431       0      0      5491
+L4 in a reply without lump: 4a: child of w, m=4                                               38773       0      0       678
+L4 in a reply without lump: 4a: fresh vertex not in A                                        243743       0      1         0
+L4 in a reply without lump: 4a: hurt vertex                                                  139293       0      0    139293
+L4 in a reply without lump: 4a: vertex of A, not a child                                     488407       0      2         0
+L4 in a reply without lump: 4b: half                                                           5122       0      0      3551
+L4 in a reply without lump: 4b: stuck hot object                                              14988       0      1         0
+L4 in a reply without lump: 4c: hot object, not stuck                                          1386       0      0       189
+L4 in a reply without lump: 4d: covered, no object                                           957933       0      0    957933
+L4 inside Lemma 5: (4): threatening (i), last live edge                                       47619       0      0     47619
+L4 inside Lemma 5: (4): threatening (ii), first live edge                                    269501       0      0    269501
+L4 inside Lemma 5: 4a: child of another vertex than w                                        685837       0      0     68428
+L4 inside Lemma 5: 4a: fresh vertex not in A                                                1003519       0      1         0
+L4 inside Lemma 5: 4a: hurt vertex                                                          2035374       0      0   2035374
+L4 inside Lemma 5: 4a: vertex of A, not a child                                             1350103       0      2         0
+L4 inside Lemma 5: 4b: half                                                                  484839       0      0    167719
+L4 inside Lemma 5: 4b: stuck hot object                                                      317148       0      1         0
+L4 inside Lemma 5: 4c: hot object, not stuck                                                  35486       0      0      8104
+L4 inside Lemma 5: 4d: covered, no object                                                   2872230       0      0   2872230
+L5 total: change of P >= |L|-11+sum of guaranteed gains                                     1531217       0      0     34335
+L5, taking L out and parking it: >= i(L)-2c+5|E|-10                                         1531217       0      0    739371
+L5, taking L out and parking it: >= |L|-11+5|E|                                             1531217       0      0    726180
+a reply that is neither direct nor indirect: Lemma 2 applies at once                       58842801       0
+a reply that parks a lump: some edge of E is at x                                             18066       0
+a reply that parks nothing is direct                                                          32353       0
+after hc: c has two blue and three live edges                                               1124987       0
+after hc: h has 3 blue and 1 live, or 2 blue and 3 live                                     1124987       0
+after it: c has one blue and four live edges                                                1124987       0
+after it: c is still fresh and in A                                                          410608       0
+after it: h is still an object of the same kind                                              410608       0
+after it: h is still an object of the same kind (2)                                         1124987       0
+after it: hc is live                                                                        1124987       0
+after it: p has one blue and four live edges                                                 410608       0
+after it: pc and hc are live                                                                 410608       0
+after pc: p has two blue and three live edges, c one and four                                410608       0
+bookkeeping agrees with the real position (h, live, P)                                      2928911       0
+chosen sets are legal                                                                         63352       0
+exchange at an object: 4 blue, or 3 blue and >=2 live                                          9617       0
+exchange does not decrease P                                                                 169927       0      0    108025
+exchange leaves A fresh                                                                      169927       0
+flow lumps = brute force maximal lumps                                                       169873       0
+sets are legal after the reply                                                               178107       0
+the same on the real position, which is good                                                1017300       0
+third reply that does not lose at once is indirect for c or for h                            136179       0
+third reply, h half: change >= |L|-11+15                                                      12773       0      1         0
+third reply, h half: it is the last live edge of h, indirect for c                            12773       0
+third reply, h hot: E has edges at c (gain 5) and at h (sum >= 5)                            123406       0
+third reply, h hot: change >= |L|-11+10                                                      123406       0      2         0
+up to hc: change >= -24 (half h) or >= -18 (hot h)                                          1124987       0      0         9
+up to pc: change >= -19 (half h) or >= -13 (hot h)                                           410608       0      0      1011
+x threatens after xp: (i) for a half, (ii) for a hot x                                       216278       0
+COUNTS
+  (2) child with m=0                                                                          25401
+  (2) child with m=1                                                                          49215
+  (2) child with m=2                                                                          53601
+  (2) child with m=3                                                                          83052
+  (2) child with m=4                                                                          31844
+  (4) tested: x half before, 1 edge(s) of E at x                                               2086
+  (4) tested: x hot before, 1 edge(s) of E at x                                                7537
+  (4) tested: x hot before, 2 edge(s) of E at x                                                 255
+  (4) tested: x hot before, 3 edge(s) of E at x                                                  12
+  3a: dead edge that meets a lump                                                               879
+  3a: dead edge that meets no lump                                                            15377
+  3a: live edge that meets a lump                                                            325844
+  3a: live edge that meets no lump                                                           715800
+  Case 1 reply with lump that touches the walker p                                             8617
+  Case 1 reply with lump, no edge to p                                                         9449
+  Case 1 reply without lump, q in A, m(q)=0                                                    1145
+  Case 1 reply without lump, q in A, m(q)=1                                                    4361
+  Case 1 reply without lump, q in A, m(q)=2                                                    6367
+  Case 1 reply without lump, q in A, m(q)=3                                                    4216
+  Case 1 reply without lump, q in A, m(q)=4                                                    1261
+  Case 1 reply without lump, q is an object                                                     784
+  Case 1 reply without lump, q not in A                                                       15003
+  Case 1, m=0                                                                                  4317
+  Case 1, m=1                                                                                  6436
+  Case 1, m=2                                                                                  6954
+  Case 2 in a graph of girth 3                                                                77675
+  Case 2 in a graph of girth 4                                                                80410
+  Case 2 in a graph of girth 5                                                                70975
+  Case 2 in a graph of girth 6                                                                10186
+  Case 2, h half, x half                                                                      75599
+  Case 2, h half, x hot                                                                      106710
+  Case 2, h hot, x half                                                                       33271
+  Case 2, h hot, x hot                                                                        23666
+  Lemma 2 (a) tested                                                                          71694
+  Lemma 2 (b) tested, no dead edge                                                            30141
+  Lemma 2 (b) tested, one dead edge                                                            3143
+  Lemma 2 (b): answers of Alice tried                                                       2945432
+  Lemma 2 (b): search over exchanges cut off                                                    135
+  SKIPPED Case 2 with h=x (x on a triangle)                                                    8912
+  SKIPPED first reply q=h (x on a 4-cycle)                                                     4104
+  complete search cut off                                                                      1087
+  complete search of all continuations finished                                                7237
+  complete search: end positions                                                            1418866
+  direct reply at x in case (i) whose other end is covered (neither hurt nor parked)            372
+  exchange during a test of Section 5                                                        169927
+  exchange gives an object another blue edge                                                   9617
+  exchanges in play                                                                           35508
+  first reply disturbs: direct, touches c                                                      5310
+  first reply disturbs: direct, touches c, touches h                                           2692
+  first reply disturbs: direct, touches h                                                      2758
+  first reply disturbs: direct, touches p                                                     49510
+  first reply disturbs: direct, touches p, touches c                                          10580
+  first reply disturbs: direct, touches p, touches c, touches h                                1872
+  first reply disturbs: direct, touches p, touches h                                           6513
+  first reply disturbs: indirect                                                              12872
+  first reply disturbs: indirect, touches c                                                    9375
+  first reply disturbs: indirect, touches c, touches h                                         3481
+  first reply disturbs: indirect, touches h                                                    7330
+  first reply disturbs: indirect, touches p                                                   18428
+  first reply disturbs: indirect, touches p, touches c                                         5344
+  first reply disturbs: indirect, touches p, touches c, touches h                              1301
+  first reply disturbs: indirect, touches p, touches h                                         6635
+  first reply does not disturb                                                               410608
+  first reply does not disturb, but parks a lump                                               8984
+  first reply: a lump meets h only through an edge that is not live (does not disturb)          818
+  games played to the end                                                                   1511659
+  hill climb Lemma 5, |L|=1, least slack 0                                                     1163
+  hill climb Lemma 5, |L|=1, least slack 1                                                      572
+  hill climb Lemma 5, |L|=1, least slack 2                                                      496
+  hill climb Lemma 5, |L|=1, least slack 3                                                      522
+  hill climb Lemma 5, |L|=1, least slack >3                                                    3923
+  hill climb Lemma 5, |L|=2-3, least slack 0                                                    522
+  hill climb Lemma 5, |L|=2-3, least slack 1                                                    173
+  hill climb Lemma 5, |L|=2-3, least slack 2                                                    132
+  hill climb Lemma 5, |L|=2-3, least slack 3                                                    223
+  hill climb Lemma 5, |L|=2-3, least slack >3                                                  4489
+  hill climb Lemma 5, |L|>=4, least slack 0                                                     163
+  hill climb Lemma 5, |L|>=4, least slack 1                                                      86
+  hill climb Lemma 5, |L|>=4, least slack 2                                                      29
+  hill climb Lemma 5, |L|>=4, least slack 3                                                      62
+  hill climb Lemma 5, |L|>=4, least slack >3                                                   6100
+  hill climb walk, least slack 0                                                                  1
+  hill climb walk, least slack 1                                                                 95
+  hill climb walk, least slack 2                                                                 44
+  hill climb walk, least slack 3                                                                 47
+  hill climb walk, least slack >3                                                              6326
+  indirect reply in Case 1                                                                    10674
+  lump edge of E ends at a half                                                              484839
+  lump edge of E ends at a hot vertex that is not stuck                                       35486
+  lump edge of E ends at a stuck hot vertex                                                  317148
+  lump edge of E ends at a threatening object                                                317120
+  lump parked in play (small graphs)                                                          26469
+  lump parked that contains a child                                                            7428
+  lump parked with a fresh vertex                                                             13820
+  lump parked with an h=1 vertex                                                              45237
+  lump parked, size 1                                                                        402323
+  lump parked, size 2-3                                                                      355490
+  lump parked, size 4-7                                                                      567365
+  lump parked, size 8+                                                                       206039
+  lumps (all) of size 1                                                                      117997
+  lumps (all) of size 2-3                                                                     34822
+  lumps (all) of size 4+                                                                       5728
+  lumps (all) with a fresh vertex                                                               100
+  lumps (all) with a vertex with l=1                                                           1668
+  maximal lumps of size 1                                                                     74366
+  maximal lumps of size 2-3                                                                   15228
+  maximal lumps of size 4+                                                                     2292
+  opening Case A                                                                              53440
+  opening Case B with I=1                                                                     56378
+  opening Case B with I=2                                                                      1438
+  opening Case B with I=3                                                                       222
+  opening Case B with I=4                                                                       460
+  opening Case B, ab and a'b' share a vertex                                                  53440
+  opening Case B, four vertices, theta=0                                                     879003
+  opening Case B, four vertices, theta=1                                                     213760
+  opening walk steps                                                                            280
+  opening walks finished                                                                        681
+  play: lump of size 1 parked                                                                  9380
+  play: lump of size 2-3 parked                                                                2135
+  play: lump of size 4+ parked                                                                  475
+  scenes built                                                                                50891
+  second reply disturbs: direct, touches c                                                    64092
+  second reply disturbs: direct, touches c, touches half h                                     7292
+  second reply disturbs: direct, touches c, touches hot h                                      3298
+  second reply disturbs: direct, touches half h                                               19822
+  second reply disturbs: direct, touches hot h                                                 8175
+  second reply disturbs: indirect                                                            100637
+  second reply disturbs: indirect, touches c                                                  44287
+  second reply disturbs: indirect, touches c, touches half h                                   4885
+  second reply disturbs: indirect, touches c, touches hot h                                    2993
+  second reply disturbs: indirect, touches half h                                             14080
+  second reply disturbs: indirect, touches hot h                                              18622
+  second reply does not disturb                                                             1124987
+  second reply does not disturb, but parks a lump                                            276770
+  second reply: a lump meets h only through an edge that is not live (does not disturb)      226509
+  third replies tried                                                                      98447262
+  third reply survives: h half, indirect for c, direct for h                                  12773
+  third reply survives: h hot, direct for c, indirect for h                                   18698
+  third reply survives: h hot, indirect for c, direct for h                                   28403
+  third reply survives: h hot, indirect for c, indirect for h                                 76305
+  walk step from a half x, m=0                                                                 5596
+  walk step from a half x, m=1                                                                42837
+  walk step from a half x, m=2                                                                46231
+  walk step from a hot x, m=0                                                                  8250
+  walk step from a hot x, m=1                                                                 58251
+  walk step from a hot x, m=2                                                                 55113
