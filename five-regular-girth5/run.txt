@@ -1,0 +1,38 @@
+Tests of the proof in Star-game-5-regular-girth-5.pdf, 1 January 2027, one laptop (Windows, MSVC build of the C++ program).
+
+1. joining_tests CASE 540 SEED 14, one thread per run, 540 seconds per run.  Every run ended with exit code 0.
+   The runs stop by the clock, so the counts change from run to run.
+
+   seed 11, case 0, mistake 0: 13955815 boards, 14145541 first tricks, 13474501 second tricks, 1650526551 answers, 2323794577 last routes checked, 0 failures
+   seed 12, case 0, mistake 0: 13911256 boards, 14095712 first tricks, 13265575 second tricks, 1637961011 answers, 2306411591 last routes checked, 0 failures
+   seed 13, case 0, mistake 0: 12896613 boards, 13086566 first tricks, 12449827 second tricks, 1527111896 answers, 2150719823 last routes checked, 0 failures
+   seed 14, case 0, mistake 0: 13957089 boards, 14119039 first tricks, 13366046 second tricks, 1645480653 answers, 2317734682 last routes checked, 0 failures
+   seed 11, case 1, mistake 0: 7525444 boards, 7408758 first tricks, 18539004 second tricks, 1602886564 answers, 2309980751 last routes checked, 0 failures
+   seed 12, case 1, mistake 0: 7384928 boards, 7278008 first tricks, 18509561 second tricks, 1593678589 answers, 2296145914 last routes checked, 0 failures
+   seed 13, case 1, mistake 0: 7431063 boards, 7320158 first tricks, 18333839 second tricks, 1584644726 answers, 2283158699 last routes checked, 0 failures
+   seed 14, case 1, mistake 0: 7471385 boards, 7351989 first tricks, 18408182 second tricks, 1591611282 answers, 2293429198 last routes checked, 0 failures
+   together: 84,533,593 boards, 84,805,771 first tricks, 126,346,535 second tricks, 12,833,901,272 answers,
+             18,281,375,235 last routes checked, 0 failures
+
+   Deliberate mistakes (the last argument), runs of at most 45 seconds.  A run stops after 3 failures.
+     mistake   case 0                       case 1
+     1         noticed after 413 boards     noticed after 44 boards
+     2         noticed after 13,287         noticed after 3,857
+     3         noticed after 8,818          noticed after 1,192
+     4         noticed after 95             noticed after 3
+     5         not noticed in 1,187,000     noticed after 2,381
+     6         noticed after 10,037         noticed after 2,589
+   Mistake 5 switches off the special rules for a common contact.  In case 0 the two damaged vertices are joined by a red
+   edge, so without triangles they have no common contact, and there is nothing to notice.
+
+2. contact_orders.py
+   600 orders, the choice fails for 0 []
+   with mistake 1: the choice fails for 48 of the 600 orders, with mistake 2 for 180
+
+3. detours.py SEED 45
+   seed 21 graphs 45 steps 1364 false steps 1327 everything holds
+   seed 22 graphs 45 steps 1678 false steps 1642 everything holds
+   seed 23 graphs 45 steps 1496 false steps 1449 everything holds
+   seed 24 graphs 45 steps 1452 false steps 1428 everything holds
+   seed 25 graphs 45 steps 1397 false steps 1366 everything holds
+   together: 225 graphs, 7,387 steps, 7,212 of them false; with the deliberate mistake: wrong number of edges in Gamma_0

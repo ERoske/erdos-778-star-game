@@ -1,0 +1,34 @@
+name: 5-regular graphs of girth 5 and more, tests of the proof
+
+on:
+  push:
+    paths:
+      - "five-regular-girth5/**"
+      - ".github/workflows/five-regular-girth5.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  step-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile
+        run: g++ -O2 -std=c++17 five-regular-girth5/joining_tests.cpp -o joining_tests
+      - name: Lemma 5, every order of the contacts
+        run: python3 five-regular-girth5/contact_orders.py
+      - name: Sections 4 and 5, Bob's strategy against every answer, 10 minutes per run
+        run: |
+          printf '%s\n' "0 1" "1 2" "0 3" "1 4" | xargs -P 4 -L 1 sh -c './joining_tests $0 600 $1 14 > run_$1.txt; c=$?; echo "$(head -1 run_$1.txt), exit code $c"; exit $c'
+      - name: Section 6, the deletion process on random graphs
+        run: |
+          printf '%s\n' 31 32 33 34 | xargs -P 4 -L 1 sh -c 'python3 five-regular-girth5/detours.py $0 40'
+      - name: The programs notice deliberate mistakes
+        run: |
+          printf '%s\n' "0 1" "1 1" "0 2" "1 2" "0 3" "1 3" "0 4" "1 4" "1 5" "0 6" "1 6" | xargs -P 4 -L 1 sh -c './joining_tests $0 300 $1 14 $1 > /dev/null; c=$?; echo "mistake $1, case $0: exit code $c (1 = noticed)"; test $c -eq 1'
+          if python3 five-regular-girth5/contact_orders.py 1; then exit 1; fi
+          if python3 five-regular-girth5/contact_orders.py 2; then exit 1; fi
+          if python3 five-regular-girth5/detours.py 31 12 1; then exit 1; fi
