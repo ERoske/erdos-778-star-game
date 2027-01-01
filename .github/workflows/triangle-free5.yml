@@ -1,0 +1,34 @@
+name: 5-regular graphs without triangles, tests of the proof
+
+on:
+  push:
+    paths:
+      - "triangle-free5/**"
+      - ".github/workflows/triangle-free5.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile
+        run: g++ -O2 -std=c++17 triangle-free5/route_tests.cpp -o route_tests
+      - name: The numbers, the clusters, the orders of the contacts, the narrow sets, the eight vertices
+        run: |
+          printf '%s\n' "numbers" "clusters 9" "orders" "narrow 12" "eight 5 400" "eight 6 400" | xargs -P 4 -I{} sh -c 'python3 triangle-free5/small_checks.py {} > out.$$; c=$?; tail -4 out.$$; exit $c'
+      - name: Sections 4 to 7, Bob's strategy against every answer, 10 minutes per run
+        run: |
+          printf '%s\n' "0 8" "1 9" "0 14" "1 14" "0 20" "1 6" "0 11" "1 18" | xargs -P 4 -L 1 sh -c './route_tests $0 600 $((100*$0+$1)) $1 > run_$0_$1.txt; c=$?; head -1 run_$0_$1.txt; echo "exit code $c"; exit $c'
+      - name: Section 8, the deletion process on random graphs
+        run: |
+          printf '%s\n' 31 32 33 34 | xargs -P 4 -L 1 sh -c 'python3 triangle-free5/detours.py $0 40'
+      - name: The programs notice deliberate mistakes
+        run: |
+          printf '%s\n' "0 1" "1 2" "0 3" "1 3" "0 4" "1 4" "0 5" "0 6" "1 6" "0 7" "0 8" | xargs -P 4 -L 1 sh -c './route_tests $0 300 $(($1+10)) 14 $1 > /dev/null; c=$?; echo "mistake $1, case $0: exit code $c (1 = noticed)"; test $c -eq 1'
+          for a in "numbers" "clusters 7" "orders" "narrow 9" "eight 2 10"; do if python3 triangle-free5/small_checks.py $a mistake > /dev/null; then echo "not noticed: $a"; exit 1; fi; done
+          if python3 triangle-free5/detours.py 31 12 1; then exit 1; fi

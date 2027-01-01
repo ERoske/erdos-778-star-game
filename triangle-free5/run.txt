@@ -1,0 +1,91 @@
+Tests of the proof in Star-game-5-regular-triangle-free.pdf, 1 January 2027, one laptop (Windows, MSVC build of the C++ program).
+
+1. route_tests CASE 300 SEED EXTRA, one thread per run, 300 seconds per run.  Every run ended with exit code 0.
+   The runs stop by the clock, so the counts change from run to run.
+
+   seed 101, case 0, extra 6, mistake 0: 68866552 boards, 19707310 first tricks, 2343728 second tricks, 513994378 answers, 607955095 last routes, 0 failures
+   seed 102, case 0, extra 8, mistake 0: 51782625 boards, 18866553 first tricks, 3757961 second tricks, 643813335 answers, 745881142 last routes, 0 failures
+   seed 103, case 0, extra 10, mistake 0: 47788318 boards, 14984190 first tricks, 5166816 second tricks, 674083398 answers, 806268368 last routes, 0 failures
+   seed 104, case 0, extra 12, mistake 0: 38237522 boards, 10132712 first tricks, 5428356 second tricks, 593501597 answers, 737418710 last routes, 0 failures
+   seed 105, case 0, extra 14, mistake 0: 35707271 boards, 8182543 first tricks, 6864442 second tricks, 640773231 answers, 829151965 last routes, 0 failures
+   seed 106, case 0, extra 16, mistake 0: 28939402 boards, 5910625 first tricks, 6746457 second tricks, 595992060 answers, 798727080 last routes, 0 failures
+   seed 107, case 0, extra 18, mistake 0: 23632928 boards, 4339097 first tricks, 6637023 second tricks, 563260563 answers, 776063144 last routes, 0 failures
+   seed 108, case 0, extra 20, mistake 0: 17678160 boards, 3003249 first tricks, 6056828 second tricks, 503579594 answers, 710579339 last routes, 0 failures
+   seed 109, case 1, extra 5, mistake 0: 16042063 boards, 812613 first tricks, 0 second tricks, 21260698 answers, 193348156 last routes, 0 failures
+   seed 110, case 1, extra 7, mistake 0: 15658452 boards, 1864555 first tricks, 0 second tricks, 59009517 answers, 232655548 last routes, 0 failures
+   seed 111, case 1, extra 9, mistake 0: 13973452 boards, 2158313 first tricks, 0 second tricks, 79563635 answers, 244697898 last routes, 0 failures
+   seed 112, case 1, extra 11, mistake 0: 12201442 boards, 2074955 first tricks, 0 second tricks, 87617103 answers, 240381839 last routes, 0 failures
+   seed 113, case 1, extra 13, mistake 0: 10929674 boards, 2063952 first tricks, 0 second tricks, 97641159 answers, 245226710 last routes, 0 failures
+   seed 114, case 1, extra 16, mistake 0: 8536275 boards, 1547797 first tricks, 0 second tricks, 85477632 answers, 209218443 last routes, 0 failures
+   together: 389,974,136 boards, 95,648,464 first tricks, 43,001,611 second tricks, 5,159,567,900 answers,
+             7,377,573,437 last routes, 0 failures
+   The exact minimum of s(X) - J(X) was 0 for 1,955,195,127 last routes, 1 for 4,503,179,653 and 2 for 919,198,657.  It was never negative.
+
+   Deliberate mistakes (the last argument), runs of at most 25 seconds with EXTRA = 14.  A run stops after 3 failures.
+     mistake   case 0                       case 1
+     1         noticed after 396,358 boards not noticed in 27,666,791 (8 runs of 60 seconds)
+     2         does not concern this case   noticed after 1,801 boards
+     3         noticed after 558 boards     noticed after 1,751 boards
+     4         noticed after 318 boards     noticed after 119 boards
+     5         noticed after 36,855 boards  does not concern this case
+     6         noticed after 5,374 boards   noticed after 9,468 boards
+     7         noticed after 2,500 boards   does not concern this case
+     8         noticed once in 4,292,466    does not concern this case
+   Mistake 1 (any shortest path as P) was not noticed in case 1.  The proof needs the rule for the lightest path there as well.
+   An example where a shortest path is not safe without it: P = p0 ... p6 = v; x is joined to p3, p5, h2, y; y to p4, p6, h1, x;
+   h1 to p0, p2, h2, y; h2 to p1, h1, x; the edges u h1 and v h2 are red.  For X = {h1, h2, x, y} we have s(X) = 6 and J(X) = 7.
+   The random boards did not contain this place.
+
+2. small_checks.py
+
+   numbers
+   numbers: everything holds
+
+   clusters 9
+     1 vertices: 1 clusters
+     2 vertices: 1 clusters
+     3 vertices: 1 clusters
+     4 vertices: 3 clusters
+     5 vertices: 6 clusters
+     6 vertices: 19 clusters
+     7 vertices: 58 clusters
+     8 vertices: 260 clusters
+     9 vertices: 1315 clusters
+     together 1664 clusters, 47667 patterns of contacts with f <= 3
+     cases with f = 1 or f = t = 2, as (|Y|, J, f, largest t): [(1, 2, 1, 1), (2, 4, 1, 1), (3, 5, 2, 2)]
+   clusters: everything holds
+   (A longer run, clusters 11: 9,084 clusters with 10 vertices and 79,271 with 11, together 90,019 clusters and 2,131,559 patterns
+   with f <= 3, the same three cases, everything holds.)
+
+   orders
+     691 orders and middle contacts, 0 without a good route
+   orders: everything holds
+
+   narrow 12
+     8 vertices: 3 narrow graphs, 3 of them minimal
+     9 vertices: 5 narrow graphs, 0 of them minimal
+     10 vertices: 54 narrow graphs, 11 of them minimal
+     11 vertices: 170 narrow graphs, 2 of them minimal
+     12 vertices: 2826 narrow graphs, 815 of them minimal
+     without a good edge inside W: [(8, [3, 3, 3, 3, 3, 5, 5, 5])]
+   narrow: everything holds
+   (A longer run, narrow 13: 17,025 more narrow graphs with 13 vertices, 465 of them minimal, everything holds.)
+
+   eight 3 400
+     400 graphs, 51200 choices of removed edges, the route was always safe
+   eight: everything holds
+
+   eight 4 400
+     400 graphs, 51200 choices of removed edges, the route was always safe
+   eight: everything holds
+
+   With the word "mistake" at the end: numbers, clusters 7, orders (128 of 1,211 without a good route), narrow 11 and eight 2 10 all report FAILED.
+
+3. detours.py SEED 45
+   seed 21 graphs 45 steps 1344 of them with (G2) 349 false steps 1295 everything holds
+   seed 22 graphs 45 steps 1360 of them with (G2) 370 false steps 1334 everything holds
+   seed 23 graphs 45 steps 1125 of them with (G2) 214 false steps 1077 everything holds
+   seed 24 graphs 45 steps 1292 of them with (G2) 255 false steps 1269 everything holds
+   seed 25 graphs 45 steps 1204 of them with (G2) 263 false steps 1169 everything holds
+   seed 26 graphs 45 steps 1168 of them with (G2) 296 false steps 1124 everything holds
+   together: 270 graphs, 7,493 steps, 1,747 of them with (G2), 7,268 false steps; with the deliberate mistake: wrong number of edges in Gamma_0
