@@ -1,0 +1,56 @@
+Tests of the proof in Star-game-5-regular-disconnected.pdf, 1 January 2027, one laptop (Windows, MSVC build of strategy.cpp).
+Every run without a deliberate mistake ended with exit code 0.
+
+1. Bob's strategy on every connected 5-regular graph with up to 14 vertices (strategy file LIST PART PARTS 0 1).  The lists come from
+   five-regular/five_regular.cpp.  Every first edge uv that the rules (I), (II), (III) allow was played, and every answer of Alice
+   until Bob had a safe route or a threat that Alice had not answered.
+
+   vertices      graphs   first edges        answers   end positions   failures
+          6           1            15          1,110           2,436          0
+          8           3            17          2,051           2,500          0
+         10          60           311         44,802          52,914          0
+         12       7,848        28,868      5,433,325       6,241,807          0
+         14   3,459,383    13,329,157  2,916,110,407   3,309,371,225          0      (12 runs at the same time, 238 seconds)
+
+   Where the positions with 14 vertices belong: 8.1 346,505,439, 8.2 46,273, 8.3 6,370, 8.4 44,791,254, 8.5 61,842,002 and among these
+   9.1 12,784; 9.2 did not occur.  The moves of Lemma 8 were needed 314,396 times.
+
+2. Random graphs and random states, 400 seconds per run
+
+   strategy rand 16 1001 400 4      162,750 graphs    134,476,909 answers    160,763,397 end positions    0 failures
+   strategy rand 18 1002 400 4      130,179 graphs    125,790,441 answers    150,575,633 end positions    0 failures
+   strategy rand 20 1003 400 4      105,252 graphs    123,157,673 answers    149,097,719 end positions    0 failures
+   strategy rand 24 1004 400 3       87,305 graphs    106,129,697 answers    127,951,058 end positions    0 failures
+   strategy rand 28 1005 400 3       64,391 graphs     96,380,870 answers    116,719,327 end positions    0 failures
+   strategy w 1 6 18 1006 400     1,024,253 states     17,454,304 answers     19,107,226 end positions    0 failures
+   strategy w 2 5 18 1007 400       764,326 states     25,974,588 answers     29,978,450 end positions    0 failures
+   strategy w 3 4 18 1008 400     1,180,642 states      3,541,926 answers      4,722,568 end positions    0 failures
+   strategy s1 20 1009 400           96,016 graphs      1,235,103 answers      1,502,730 end positions    0 failures
+   strategy s2 20 1010 400          205,175 graphs      2,413,375 answers      2,788,455 end positions    0 failures
+   strategy e1 24 1011 400            2,257 graphs        251,425 answers        278,366 end positions    0 failures
+   strategy e2 24 1012 400           11,672 graphs      1,235,959 answers      1,390,509 end positions    0 failures
+
+   and 60 seconds each, with more vertices (up to 60):
+   strategy e1 30 1013 60               624 graphs         87,298 answers         94,782 end positions    0 failures
+   strategy e2 30 1014 60             3,227 graphs        409,140 answers        450,288 end positions    0 failures
+   strategy e2 36 1015 60             3,473 graphs        513,776 answers        556,682 end positions    0 failures
+   strategy e1 36 1016 60               874 graphs        139,225 answers        148,922 end positions    0 failures
+   strategy e2 42 1017 60             3,090 graphs        515,694 answers        553,272 end positions    0 failures
+   strategy e1 42 1018 60               860 graphs        174,833 answers        184,992 end positions    0 failures
+
+   The runs stop by the clock, so the counts change from run to run.
+
+3. Deliberate mistakes (environment variable PLANT).  Exit code 1 means that the program noticed the mistake.  All ten runs: exit code 1.
+
+   1  Bob takes any exit, not the one of (16)        strategy file g12.txt 0 8 0 1       74 failures on    982 graphs
+   2  the bounds of Proposition 12 raised by 1       strategy w 1 7 18 5 20          23,062 failures on 71,453 states
+                                                     strategy w 2 6 18 5 20          11,999 failures on 45,091 states
+   3  the weights ignore the hurt vertex             strategy e1 24 1 60                  8 failures on    461 graphs
+                                                     strategy e1 24 2 60                  3 failures on    506 graphs
+                                                     strategy s2 20 1 60                  3 failures on 40,892 graphs
+                                                     strategy s2 20 2 60                  5 failures on 42,739 graphs
+   4  always a w in 9.1, also in the case (34)       strategy e2 24 5 60                 85 failures on  2,266 graphs
+   5  never the edge y y' in Section 7               strategy w 2 3 18 5 20          17,920 failures on 46,859 states
+                                                     strategy w 2 5 18 5 20          13,215 failures on 46,462 states
+
+   (A failure is one place in the play where a statement of the proof was not true.)

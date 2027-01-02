@@ -1,0 +1,56 @@
+name: Disconnected 5-regular graphs, tests of the proof
+
+on:
+  push:
+    paths:
+      - "disconnected5/**"
+      - ".github/workflows/disconnected5.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile
+        run: |
+          g++ -O2 -std=c++17 disconnected5/strategy.cpp -o strategy
+          g++ -O2 -std=c++17 -pthread five-regular/five_regular.cpp -o five_regular
+      - name: Bob's strategy on all connected graphs with 6, 8, 10 and 12 vertices
+        run: |
+          for n in 6 8 10 12; do ./five_regular graphs $n 4 g$n.bin; ./five_regular text g$n.bin $n g$n.txt; done
+          for n in 6 8 10; do ./strategy file g$n.txt 0 1 0 1 | tee -a log.txt; done
+          printf '%s\n' 0 1 2 3 | xargs -P 4 -L 1 sh -c './strategy file g12.txt $0 4 0 1 > part$0.txt; c=$?; cat part$0.txt; echo "exit code $c"; exit $c'
+          cat part?.txt >> log.txt
+          test "$(awk '/^boards [0-9]/ {b += $2} END {print b}' log.txt)" = 7912
+          test "$(awk '/^  openings/ {b += $2} END {print b}' log.txt)" = 29211
+      - name: Random graphs and random states, 10 minutes per run
+        run: |
+          printf '%s\n' "rand 16 1 600 4" "rand 20 2 600 4" "rand 24 3 600 3" "rand 28 4 600 3" "w 1 6 18 5 600" "w 2 5 18 6 600" "w 3 4 18 7 600" "s1 20 8 600" "s2 20 9 600" "e1 24 10 600" "e2 24 11 600" "e2 30 12 600" | xargs -P 4 -I{} sh -c './strategy {} > out.$$; c=$?; echo "{}: $(head -1 out.$$) exit code $c"; exit $c'
+      - name: The program notices deliberate mistakes
+        run: |
+          printf '%s\n' "1 file g12.txt 0 8 0 1" "2 w 1 7 18 5 20" "2 w 2 6 18 5 20" "3 e1 24 1 120" "3 e1 24 2 120" "4 e2 24 5 60" "5 w 2 3 18 5 20" "5 w 2 5 18 5 20" | xargs -P 4 -L 1 sh -c 'm=$0; PLANT=$m ./strategy "$@" > /dev/null; c=$?; echo "mistake $m, $*: exit code $c (1 = noticed)"; test $c -eq 1'
+
+  all-graphs-with-14-vertices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile
+        run: |
+          g++ -O2 -std=c++17 disconnected5/strategy.cpp -o strategy
+          g++ -O2 -std=c++17 -pthread five-regular/five_regular.cpp -o five_regular
+      - name: The list of all 5-regular graphs with 14 vertices
+        run: |
+          ./five_regular graphs 14 4 g14.bin | tee log.txt
+          grep -q "^n = 14: 3459386 graphs, 3459383 of them" log.txt
+          ./five_regular text g14.bin 14 g14.txt
+      - name: Bob's strategy on each of them
+        run: |
+          printf '%s\n' 0 1 2 3 | xargs -P 4 -L 1 sh -c './strategy file g14.txt $0 4 0 1 > part$0.txt; c=$?; cat part$0.txt; echo "exit code $c"; exit $c'
+          test "$(cat part?.txt | awk '/^boards [0-9]/ {b += $2} END {print b}')" = 3459383
+          test "$(cat part?.txt | awk '/^  openings/ {b += $2} END {print b}')" = 13329157

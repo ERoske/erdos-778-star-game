@@ -2,7 +2,7 @@
 
 Alice and Bob take turns drawing lines on a graph, one line per turn, Alice in red and going first, Bob in blue, until every line is taken. Alice wins the star game if the most red lines at any one dot is strictly more than the most blue lines at any one dot. Otherwise Bob wins. On the complete graph with `n` dots that's `Star(n)`, and who wins it is one of the questions in [Erdős Problem #778](https://www.erdosproblems.com/778). It's still open.
 
-Cambie and Provoost [conjecture](https://arxiv.org/abs/2505.03497) that Bob wins on every regular graph (same number of lines at every dot) except `K_2` and `K_3`. Nothing here settles that, but there are 6 pieces of it in this repository (all the graphs with 2, 3 or 4 lines at every dot, and for 5 lines at every dot, all the small ones, almost all of the big ones, and every single gigantic one that has no triangles in it).
+Cambie and Provoost [conjecture](https://arxiv.org/abs/2505.03497) that Bob wins on every regular graph (same number of lines at every dot) except `K_2` and `K_3`. Nothing here settles that, but there are 7 pieces of it in this repository (all the graphs with 2, 3 or 4 lines at every dot, and for 5 lines at every dot, all the small ones, almost all of the big ones, every single gigantic one that has no triangles in it, and every one that isn't connected).
 
 ## Bob wins on every 4-regular graph
 
@@ -55,7 +55,19 @@ Bob still goes for a walk, except this time he knows where he's going. His first
 
 Squares make it harder, because then a little clump of dots that nobody has touched yet can hang onto his path in too many places, too. So he takes the shortest path he can find, and if there's a tie, he takes the one with the most lines to the 2 dots Alice just damaged (I know, it sounds backwards). Next to a path like that, there are only 3 kinds of clumps that even come close to being a problem, and the biggest one has 3 dots.
 
-Triangles are next. They break the proof in a lot of places, so what's left with 5 lines at every dot is the gigantic graphs that do have triangles, plus just about everything that's bigger than 14 dots and smaller than ridiculous.
+Triangles break this proof in a lot of places. The next section gets around that, but only if the graph isn't connected.
+
+## Bob wins on every 5-regular graph that isn't connected
+
+Not connected just means it comes in 2 or more separate pieces with no lines between them. If there are 5 lines at every dot and the graph looks like that, Bob wins, and for once it doesn't matter how big it is or whether it has triangles in it. This one's from January 2, 2027, and I haven't seen it anywhere else (I should get that printed on a T-shirt). [The PDF](Star-game-5-regular-disconnected.pdf) is 20 pages and doesn't need a computer.
+
+Wherever Alice starts, there's a piece she hasn't touched, so that's where Bob goes, and in that piece he's the one who gets to go first. He wants 4 blue lines at some dot over there, and at least 1 at every dot on the whole graph, because then Alice can't get 5 anywhere, and if she gets to 4 in her own piece it's only a tie (and he wins ties). So the whole proof comes down to showing that if Bob goes first, he can always get both of those.
+
+If you only want Bob to win when he goes first, that's not news. There's an old trick for it called strategy stealing, and it's about a paragraph long. But the trick doesn't tell you he gets the 4 or a line at every dot, and without those Alice could still beat him from the other piece. (If the 2 pieces look exactly alike, it's even easier, because he can copy everything she does.)
+
+He's still walking from one dot to another one, same as above. But with triangles around, it only takes Alice a couple of lines to cut his path, and then he's stuck in a corner of the graph with just a few lines leading out of it. It turns out that's usually fine. If his dot has 2 lines into that corner, he can still win in there as long as no more than 5 others lead out of it, and if it only has 1, he can handle 6 (unless the corner is a single dot, because then there isn't much to win in there). Those numbers are exact, too. With 1 more line leading out, a program found corners where he really is stuck. So the last part of the proof is mostly counting lines, to show that she can't push him into a bad corner without leaving him a good one somewhere else.
+
+What's left with 5 lines at every dot is the connected graphs: the gigantic ones that do have triangles, plus just about everything that's bigger than 14 dots and smaller than ridiculous.
 
 ## Bob wins on every 5-regular graph with up to 14 dots
 
@@ -91,7 +103,7 @@ Malekshahian and Spiro proved that if Alice wins `Star(n)` and `n ≥ 3`, then B
 
 ## How this was made
 
-I'm a data scientist (MSDS from SMU) with an interest in number theory and mathematics, and I've been working on this problem with AI (Anthropic's Claude). Claude wrote the proofs and the code. I've read the PDF on the third step and checked the 4-regular proof by hand, and Lean has accepted everything in the table. The cubic proofs and the 5-regular ones are brand new, so I haven't checked those by hand yet. For the cubic ones I do have 2 separately written programs that agree on the computer part, and GitHub [reran both](https://github.com/ERoske/erdos-778-star-game/actions/workflows/cubic.yml) on its own machines. The proof for almost every 5-regular graph has nothing in it for a computer to redo, so I had 2 more copies of Claude go through it line by line looking for holes (the first one found a mistake, and it's fixed), and a program tries most of its steps on random positions (174 million checks on my laptop, plus [GitHub's own run](https://github.com/ERoske/erdos-778-star-game/actions/workflows/five-regular-proof.yml)). The one without triangles or squares got the same treatment from 2 more copies (they split it up between them, and neither one found a mistake), and a program tried Bob's way of picking a route against every answer Alice has on 84 million random boards, and he always ended up with a good route (that has [its own GitHub run](https://github.com/ERoske/erdos-778-star-game/actions/workflows/five-regular-girth5.yml), too). The longer one without triangles went to 3 more copies. They found 3 sentences that weren't true the way they were written (a few words fixed each one), and the test program for that proof tried every answer Alice has on 390 million random boards without Bob ever getting stuck ([GitHub's run](https://github.com/ERoske/erdos-778-star-game/actions/workflows/triangle-free5.yml)). The graphs with up to 14 dots are nothing but a program, and [here's GitHub's rerun](https://github.com/ERoske/erdos-778-star-game/actions/workflows/five-regular.yml) of that one. As far as I know, no mathematician has read any of it yet, so if you find a mistake, please open an issue.
+I'm a data scientist (MSDS from SMU) with an interest in number theory and mathematics, and I've been working on this problem with AI (Anthropic's Claude). Claude wrote the proofs and the code. I've read the PDF on the third step and checked the 4-regular proof by hand, and Lean has accepted everything in the table. The cubic proofs and the 5-regular ones are brand new, so I haven't checked those by hand yet. For the cubic ones I do have 2 separately written programs that agree on the computer part, and GitHub [reran both](https://github.com/ERoske/erdos-778-star-game/actions/workflows/cubic.yml) on its own machines. The proof for almost every 5-regular graph has nothing in it for a computer to redo, so I had 2 more copies of Claude go through it line by line looking for holes (the first one found a mistake, and it's fixed), and a program tries most of its steps on random positions (174 million checks on my laptop, plus [GitHub's own run](https://github.com/ERoske/erdos-778-star-game/actions/workflows/five-regular-proof.yml)). The one without triangles or squares got the same treatment from 2 more copies (they split it up between them, and neither one found a mistake), and a program tried Bob's way of picking a route against every answer Alice has on 84 million random boards, and he always ended up with a good route (that has [its own GitHub run](https://github.com/ERoske/erdos-778-star-game/actions/workflows/five-regular-girth5.yml), too). The longer one without triangles went to 3 more copies. They found 3 sentences that weren't true the way they were written (a few words fixed each one), and the test program for that proof tried every answer Alice has on 390 million random boards without Bob ever getting stuck ([GitHub's run](https://github.com/ERoske/erdos-778-star-game/actions/workflows/triangle-free5.yml)). The one for graphs that aren't connected went to 3 more, and they found nothing false this time, but there were 2 places where a step needed another sentence to hold up (it has them now). A program also played Bob's plan on every single connected graph with 14 dots or fewer, all 3,467,295 of them, against every answer Alice has, until he had a route she couldn't block or 2 threats at once, and he always got there ([GitHub's run](https://github.com/ERoske/erdos-778-star-game/actions/workflows/disconnected5.yml)). The graphs with up to 14 dots are nothing but a program, and [here's GitHub's rerun](https://github.com/ERoske/erdos-778-star-game/actions/workflows/five-regular.yml) of that one. As far as I know, no mathematician has read any of it yet, so if you find a mistake, please open an issue.
 
 ## Check it yourself
 
@@ -155,6 +167,16 @@ python3 triangle-free5/small_checks.py narrow 12       # the small pieces where 
 python3 triangle-free5/detours.py 1 10
 ```
 
+For the graphs that aren't connected, this tests Bob's plan for the piece where he goes first:
+
+```bash
+g++ -O2 -std=c++17 disconnected5/strategy.cpp -o strategy
+./five_regular text g12.bin 12 g12.txt   # the same graphs with 12 dots as above, one per line
+./strategy file g12.txt 0 1 0 1          # his plan on every one of them
+./strategy rand 20 1 60 4                # and on random ones with 20 dots for 60 seconds
+./strategy w 2 5 18 1 60                 # just the corners (2 lines in, up to 5 leading out)
+```
+
 For the Lean part you need [Lean 4](https://lean-lang.org/install/), about 10 GB of free memory and about 11 GB of disk (mostly Lean and Mathlib).
 
 ```bash
@@ -176,11 +198,13 @@ Lean can't tell you whether the statements say what you think they say. For that
 | [`Star-game-5-regular-graphs.pdf`](Star-game-5-regular-graphs.pdf) | The proof for almost every 5-regular graph |
 | [`Star-game-5-regular-girth-5.pdf`](Star-game-5-regular-girth-5.pdf) | The proof for every gigantic 5-regular graph without triangles or squares |
 | [`Star-game-5-regular-triangle-free.pdf`](Star-game-5-regular-triangle-free.pdf) | The proof for every gigantic 5-regular graph without triangles |
+| [`Star-game-5-regular-disconnected.pdf`](Star-game-5-regular-disconnected.pdf) | The proof for every 5-regular graph that isn't connected |
 | `cubic/` | The programs for those proofs (`cubic_star.cpp` and `cubic_cuts.cpp`, plus `cubic_pieces.cpp` and `cubic_swap.cpp` for the second half), the 13,784 openings (`fail-lists.txt`), the 1,438 pieces (`parts.txt`), the logs of the full runs (`run.txt` and `run-pieces.txt`), a plain search of all 112 connected cubic graphs with up to 12 dots (`cubic_plain.py`), a script that follows the case analysis on all the small ones (`shrink.py`), and a second set of programs, written separately, that double checks the first (`second-program/`, with the second half in its folders `pieces/` and `rules/`) |
 | `five-regular/` | The program for the 5-regular graphs (`five_regular.cpp`), the version I had before that one (`older_program.cpp`, which gets the same answers on everything with 10 or 12 dots and on 2,400 random graphs with 14), and the logs (`run.txt`) |
 | `five-regular-proof/` | The program that tries most of the steps of the "almost every" proof on random positions (`step_tests.cpp`), and its log (`run.txt`) |
 | `five-regular-girth5/` | The programs that test the proof for the gigantic ones: Bob's plan against every answer on random boards (`joining_tests.cpp`), the 600 ways 2 dots can touch the path (`contact_orders.py`) and how he picks his first line (`detours.py`), and their log (`run.txt`) |
 | `triangle-free5/` | The same kind of tests for the longer proof without triangles: Bob's plan against every answer on random boards (`route_tests.cpp`), the clumps next to his path and the other small cases (`small_checks.py`), how he picks his first line (`detours.py`), and their log (`run.txt`) |
+| `disconnected5/` | The program that plays Bob's plan for the graphs that aren't connected (`strategy.cpp`, which also has 5 deliberate mistakes you can switch on to see if it notices them), and its log (`run.txt`) |
 | [`check_regular.py`](check_regular.py) | A small test of the 2-regular and 4-regular results (Python with `networkx`, runs in seconds) |
 | `Erdos778Star/` | Our Lean files, about 1,500 lines. The game argument is in `Steal.lean`, Bob's pairing in `Pairs.lean`, the degree counts in `Degree.lean` and `NotWin.lean`, the opening moves in `Opening.lean`, the final theorems in `StarAddThree.lean`, `Density.lean`, `ThreeOfFour.lean` and `Mirror.lean` |
 | `Erdos778Proof/` | 6 files copied unchanged from [YeiSimon/erdos-778-variants](https://github.com/YeiSimon/erdos-778-variants): the definitions and the `n+1` and `n+2` steps |
